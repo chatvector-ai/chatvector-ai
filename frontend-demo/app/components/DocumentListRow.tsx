@@ -13,7 +13,6 @@ type Props = {
   failureDetail: string | null;
   metadata?: DocumentScalarMetadata;
   inActiveScope?: ActiveScopeMembership;
-  isActive?: boolean;
   onMakeActive?: () => void;
   onReplace?: () => void;
   onDelete?: () => void;
@@ -30,7 +29,6 @@ export default function DocumentListRow({
   failureDetail,
   metadata,
   inActiveScope,
-  isActive: _isActive,
   onMakeActive,
   onReplace,
   onDelete,

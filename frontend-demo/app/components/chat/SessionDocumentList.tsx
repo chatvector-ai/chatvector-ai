@@ -121,7 +121,6 @@ export default function SessionDocumentList({
                 )}
                 metadata={summary.metadata}
                 inActiveScope={inActiveScope}
-                isActive={isActive}
                 onMakeActive={onRowMakeActive}
                 onReplace={
                   processing ? undefined : () => onReplace(summary.document_id)
