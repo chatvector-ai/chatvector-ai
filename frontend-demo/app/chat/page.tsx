@@ -47,8 +47,8 @@ export default function ChatPage() {
   const documentMap = useMemo(() => {
     const map: Record<string, string> = {};
     for (const doc of documentSummaries) {
-      if (doc.id && doc.file_name) {
-        map[doc.id] = doc.file_name;
+      if (doc.document_id && doc.file_name) {
+        map[doc.document_id] = doc.file_name;
       }
     }
     return map;
