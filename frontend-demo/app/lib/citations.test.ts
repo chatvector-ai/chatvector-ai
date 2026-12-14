@@ -8,6 +8,7 @@ import {
   formatSourceCitation,
   hasInspectableRetrievalData,
   inspectorEffectiveConfigFields,
+  inspectorHistoryDiagnosticFields,
   inspectorRerankerFields,
   inspectorSourceFields,
   inspectorTimingStageFields,
@@ -256,6 +257,54 @@ describe("citations helpers", () => {
       { label: "Fallback reason", value: "timeout" },
     ]);
     expect(inspectorRerankerFields({})).toEqual([]);
+  });
+
+  it("formats history window and drop counts only when a decision exists", () => {
+    expect(
+      inspectorHistoryDiagnosticFields({
+        history_window: { retrieval: 2, generation: 4 },
+        history_truncation: { retrieval_messages_dropped: 6 },
+      }),
+    ).toEqual([]);
+
+    expect(
+      inspectorHistoryDiagnosticFields({
+        history_resolution_applied: true,
+        history_window: { retrieval: 2, generation: 4 },
+        history_truncation: {
+          retrieval_messages_dropped: 6,
+          generation_messages_dropped: 2,
+        },
+        history_resolution_latency_ms: 45,
+      }),
+    ).toEqual([
+      { label: "Window", value: "retrieval 2 · generation 4" },
+      { label: "Messages dropped", value: "retrieval 6 · generation 2" },
+      { label: "Resolution latency", value: "45ms" },
+    ]);
+  });
+
+  it("omits absent history diagnostic fields and false truncation", () => {
+    expect(
+      inspectorHistoryDiagnosticFields({
+        history_resolution_applied: true,
+      }),
+    ).toEqual([]);
+
+    expect(
+      inspectorHistoryDiagnosticFields({
+        history_resolution_skipped_reason: "standalone_question",
+        history_window: { retrieval: 2 },
+        history_truncation: { generation_chars_truncated: false },
+      }),
+    ).toEqual([{ label: "Window", value: "retrieval 2" }]);
+
+    expect(
+      inspectorHistoryDiagnosticFields({
+        history_resolution_fallback_reason: "llm_failure",
+        history_truncation: { generation_chars_truncated: true },
+      }),
+    ).toEqual([{ label: "Generation truncated", value: "yes" }]);
   });
 
   it("formats timing stages when present", () => {

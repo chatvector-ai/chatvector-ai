@@ -190,6 +190,28 @@ export type ChatSource = {
   rerank_order?: number | null;
 };
 
+/** Messages actually considered for history resolution, from `history_considered`. */
+export type HistoryConsideredMessage = {
+  role?: string;
+  content_preview?: string;
+};
+
+/** Message counts actually used, from `history_window`. */
+export type HistoryWindowDebug = {
+  retrieval?: number;
+  generation?: number;
+};
+
+/** Drop and trim diagnostics, from `history_truncation`. */
+export type HistoryTruncationDebug = {
+  retrieval_messages_dropped?: number;
+  generation_messages_dropped?: number;
+  generation_chars_truncated?: boolean;
+  preview_truncated?: boolean;
+  max_context_chars?: number;
+  max_generation_history_chars?: number;
+};
+
 /** Opt-in retrieval debug metadata when the backend exposes it. */
 export type RetrievalDebugMetadata = {
   original_query?: string;
@@ -199,6 +221,11 @@ export type RetrievalDebugMetadata = {
   history_resolution_skipped_reason?: string;
   history_resolution_fallback_reason?: string;
   history_resolved_query?: string;
+  history_resolution_latency_ms?: number;
+  history_considered?: HistoryConsideredMessage[];
+  history_window?: HistoryWindowDebug;
+  history_truncation?: HistoryTruncationDebug;
+  history_config_applied?: Record<string, unknown>;
   effective_retrieval_query?: string;
   effective_config?: Record<string, unknown>;
   resolved_preset?: string | null;
