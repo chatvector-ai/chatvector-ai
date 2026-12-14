@@ -1,0 +1,7 @@
+Catalog glossary
+
+Record GLOSS-TIER-001. Support tier names a packaged response level. The glossary does not assign a tier to any product.
+
+Record GLOSS-QUOTA-001. Seat quota names a licensed-seat ceiling. The glossary does not state a numeric quota.
+
+Record GLOSS-LIMIT-001. Annual day limit names a leave-policy cap. The glossary does not state a numeric limit.

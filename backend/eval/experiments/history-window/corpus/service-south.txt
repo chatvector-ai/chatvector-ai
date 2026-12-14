@@ -1,0 +1,7 @@
+Service South
+
+Record SOUTH-HOURS-001. Service South desk hours are 10:00 to 16:00.
+
+Record SOUTH-CONTACT-001. The escalation contact for Service South is Omar Pell.
+
+Record SOUTH-RESPONSE-001. The Service South response target is 120 minutes.

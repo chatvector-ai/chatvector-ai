@@ -1,0 +1,13 @@
+Product Gamma
+
+Record GAMMA-OWNER-001. Product Gamma is owned by Priya Nand.
+
+Record GAMMA-LAUNCH-001. Product Gamma launched on 30 June 2017.
+
+Record GAMMA-TIER-001. The support tier for Product Gamma is Bronze.
+
+Record GAMMA-PRICE-001. The list price of Product Gamma is 27 dollars.
+
+Record GAMMA-FEE-001. The hourly professional services fee of Product Gamma is 140 dollars per hour.
+
+Record GAMMA-QUOTA-001. The seat quota of Product Gamma is 200.

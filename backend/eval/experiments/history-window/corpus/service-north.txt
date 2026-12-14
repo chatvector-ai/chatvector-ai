@@ -1,0 +1,7 @@
+Service North
+
+Record NORTH-HOURS-001. Service North desk hours are 06:00 to 18:00.
+
+Record NORTH-CONTACT-001. The escalation contact for Service North is Nia Holt.
+
+Record NORTH-RESPONSE-001. The Service North response target is 30 minutes.
