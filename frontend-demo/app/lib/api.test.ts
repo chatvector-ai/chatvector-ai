@@ -1450,6 +1450,40 @@ describe("parseRetrievalDebug", () => {
     });
   });
 
+  it("retains history window and truncation diagnostics", () => {
+    const parsed = parseRetrievalDebug({
+      history_resolution_applied: true,
+      history_resolution_latency_ms: 42,
+      history_considered: [{ role: "user", content_preview: "prior turn" }],
+      history_window: { retrieval: 2, generation: 4 },
+      history_truncation: {
+        retrieval_messages_dropped: 6,
+        generation_messages_dropped: 2,
+        generation_chars_truncated: false,
+        preview_truncated: true,
+        max_context_chars: 8000,
+      },
+      history_config_applied: {
+        retrieval_history_window: { value: 2, source: "request" },
+      },
+    });
+    expect(parsed?.history_window).toEqual({ retrieval: 2, generation: 4 });
+    expect(parsed?.history_truncation).toEqual({
+      retrieval_messages_dropped: 6,
+      generation_messages_dropped: 2,
+      generation_chars_truncated: false,
+      preview_truncated: true,
+      max_context_chars: 8000,
+    });
+    expect(parsed?.history_resolution_latency_ms).toBe(42);
+    expect(parsed?.history_considered).toEqual([
+      { role: "user", content_preview: "prior turn" },
+    ]);
+    expect(parsed?.history_config_applied).toEqual({
+      retrieval_history_window: { value: 2, source: "request" },
+    });
+  });
+
   it("returns undefined for non-objects", () => {
     expect(parseRetrievalDebug(null)).toBeUndefined();
     expect(parseRetrievalDebug([])).toBeUndefined();
