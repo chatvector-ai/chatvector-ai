@@ -1,0 +1,9 @@
+Keel Leave Policy
+
+Record KEEL-LIMIT-001. The Keel Leave Policy annual day limit is 12 days.
+
+Record KEEL-BEREAVE-001. The Keel Leave Policy grants 3 extra bereavement days.
+
+Record KEEL-NOTICE-001. The Keel Leave Policy notice window is 21 days.
+
+Record KEEL-STATUS-001. The Keel Leave Policy status is superseded.

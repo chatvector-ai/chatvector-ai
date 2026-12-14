@@ -1,0 +1,9 @@
+Harbor Leave Policy
+
+Record HARBOR-LIMIT-001. The Harbor Leave Policy annual day limit is 18 days.
+
+Record HARBOR-BEREAVE-001. The Harbor Leave Policy grants 5 extra bereavement days.
+
+Record HARBOR-NOTICE-001. The Harbor Leave Policy notice window is 14 days.
+
+Record HARBOR-STATUS-001. The Harbor Leave Policy status is current.

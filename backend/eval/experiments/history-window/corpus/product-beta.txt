@@ -1,0 +1,13 @@
+Product Beta
+
+Record BETA-OWNER-001. Product Beta is owned by Jonah Voss.
+
+Record BETA-LAUNCH-001. Product Beta launched on 2 November 2021.
+
+Record BETA-TIER-001. The support tier for Product Beta is Silver.
+
+Record BETA-PRICE-001. The list price of Product Beta is 19 dollars.
+
+Record BETA-FEE-001. The hourly professional services fee of Product Beta is 95 dollars per hour.
+
+Record BETA-QUOTA-001. The seat quota of Product Beta is 80.

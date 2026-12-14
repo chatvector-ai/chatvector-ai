@@ -1,0 +1,13 @@
+Product Alpha
+
+Record ALPHA-OWNER-001. Product Alpha is owned by Mira Calder.
+
+Record ALPHA-LAUNCH-001. Product Alpha launched on 14 March 2019.
+
+Record ALPHA-TIER-001. The support tier for Product Alpha is Gold.
+
+Record ALPHA-PRICE-001. The list price of Product Alpha is 42 dollars.
+
+Record ALPHA-FEE-001. The hourly professional services fee of Product Alpha is 180 dollars per hour.
+
+Record ALPHA-QUOTA-001. The seat quota of Product Alpha is 500.
