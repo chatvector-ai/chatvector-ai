@@ -6,6 +6,11 @@ def test_graph_retrieval_disabled_by_default():
     """ENABLE_GRAPH_RETRIEVAL must stay false so the default pgvector path is unchanged."""
     assert config.ENABLE_GRAPH_RETRIEVAL is False
 
+
+def test_ambiguity_abstain_disabled_by_default():
+    """HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN must stay false so production retrieval is unchanged."""
+    assert config.HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN is False
+
 def test_stale_ingestion_statuses_include_uploaded():
     assert "uploaded" in STALE_INGESTION_STATUSES
 

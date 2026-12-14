@@ -213,6 +213,12 @@ class Settings:
     HISTORY_AWARE_RETRIEVAL_DEFAULT: bool = os.getenv(
         "HISTORY_AWARE_RETRIEVAL_DEFAULT", "true"
     ).lower() in ("1", "true", "yes")
+    # Experiment A (issue 724): resolver may abstain when more than one
+    # referent is plausible. Default false — production retrieval is unchanged.
+    # Adoption is a separate issue; do not turn this on as a main default.
+    HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN: bool = os.getenv(
+        "HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN", "false"
+    ).lower() in ("1", "true", "yes")
     GENERATION_HISTORY_WINDOW: int = max(0, int(os.getenv("GENERATION_HISTORY_WINDOW", "10")))
     SQLALCHEMY_POOL_SIZE: int = max(1, int(os.getenv("SQLALCHEMY_POOL_SIZE", "5")))
     SQLALCHEMY_MAX_OVERFLOW: int = max(0, int(os.getenv("SQLALCHEMY_MAX_OVERFLOW", "10")))
