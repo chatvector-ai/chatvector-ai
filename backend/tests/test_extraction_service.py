@@ -653,7 +653,9 @@ async def test_extractor_failure_marks_document_failed_without_storing_chunks(re
     final_update = mock_update.await_args_list[-1].kwargs
     assert final_update["status"] == "failed"
     assert final_update["error"]["stage"] == "extracting"
-    assert final_update["error"]["code"] == "pipeline_error"
+    assert final_update["error"]["code"] == "unreadable_document"
+    assert final_update["error"]["message"] == "The document could not be read."
+    assert "stub extraction failure" not in final_update["error"]["message"]
 
 
 @pytest.mark.asyncio
@@ -677,8 +679,11 @@ async def test_corrupt_pdf_marks_document_failed_without_storing_chunks():
             )
 
     mock_store.assert_not_awaited()
+    error = mock_update.await_args_list[-1].kwargs["error"]
     assert mock_update.await_args_list[-1].kwargs["status"] == "failed"
-    assert mock_update.await_args_list[-1].kwargs["error"]["stage"] == "extracting"
+    assert error["stage"] == "extracting"
+    assert error["code"] == "unreadable_document"
+    assert error["message"] == "The document could not be read."
 
 
 @pytest.mark.asyncio
