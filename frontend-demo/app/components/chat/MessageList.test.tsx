@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import MessageList from "./MessageList";
-import type { Message } from "../../lib/api";
+import { API_BASE, type Message } from "../../lib/api";
 
 const WELCOME_TEXT =
   "Hello! I'm ChatVector. Upload a document and I'll help you find answers from it.";
@@ -176,7 +176,7 @@ describe("MessageList answer feedback", () => {
     await userEvent.click(screen.getByRole("button", { name: "Thumbs down" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Cannot reach the server. Check your connection.",
+      `Cannot reach the ChatVector API at \`${API_BASE}\`. Check that the backend is running.`,
     );
     expect(screen.getByRole("button", { name: "Thumbs down" })).toHaveAttribute(
       "aria-pressed",

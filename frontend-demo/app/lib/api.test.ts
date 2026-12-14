@@ -20,6 +20,7 @@ import {
   getSessionHistory,
   getSession,
   submitAnswerFeedback,
+  API_BASE,
 } from "./api";
 import { BackendApiError } from "./apiErrors";
 
@@ -1986,7 +1987,7 @@ describe("submitAnswerFeedback", () => {
       })
     ).rejects.toMatchObject({
       code: "backend_unreachable",
-      message: "Cannot reach the server. Check your connection.",
+      message: `Cannot reach the ChatVector API at \`${API_BASE}\`. Check that the backend is running.`,
     });
   });
 });
