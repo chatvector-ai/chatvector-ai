@@ -194,6 +194,101 @@ describe("RetrievalInspector query section", () => {
     expect(screen.queryByText(/Skipped/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Fallback/)).not.toBeInTheDocument();
     expect(screen.queryByText("Ran")).not.toBeInTheDocument();
+    expect(screen.queryByText("Window")).not.toBeInTheDocument();
+    expect(screen.queryByText("Messages dropped")).not.toBeInTheDocument();
+  });
+
+  it("renders window and dropped counts for a history-ran payload", async () => {
+    render(
+      <RetrievalInspector
+        data={{
+          question: "what about that?",
+          retrieval_debug: {
+            history_resolution_applied: true,
+            history_window: { retrieval: 2, generation: 4 },
+            history_truncation: {
+              retrieval_messages_dropped: 6,
+              generation_messages_dropped: 2,
+            },
+            history_resolution_latency_ms: 45,
+            effective_retrieval_query: "renewal policy for POL-HR-014",
+          },
+        }}
+      />
+    );
+
+    await openInspector();
+
+    expect(screen.getByText("Ran")).toBeInTheDocument();
+    expect(screen.getByText("Window")).toBeInTheDocument();
+    expect(screen.getByText("retrieval 2 · generation 4")).toBeInTheDocument();
+    expect(screen.getByText("Messages dropped")).toBeInTheDocument();
+    expect(screen.getByText("retrieval 6 · generation 2")).toBeInTheDocument();
+    expect(screen.getByText("Resolution latency")).toBeInTheDocument();
+    expect(screen.getByText("45ms")).toBeInTheDocument();
+  });
+
+  it("omits window and dropped rows when those fields are absent from a ran payload", async () => {
+    render(
+      <RetrievalInspector
+        data={{
+          question: "unchanged wording",
+          retrieval_debug: {
+            history_resolution_applied: true,
+            effective_retrieval_query: "unchanged wording",
+          },
+        }}
+      />
+    );
+
+    await openInspector();
+
+    expect(screen.getByText("Ran")).toBeInTheDocument();
+    expect(screen.queryByText("Window")).not.toBeInTheDocument();
+    expect(screen.queryByText("Messages dropped")).not.toBeInTheDocument();
+    expect(screen.queryByText("Resolution latency")).not.toBeInTheDocument();
+  });
+
+  it("does not render window or drops when no history decision exists", async () => {
+    render(
+      <RetrievalInspector
+        data={{
+          question: "standalone without a decision",
+          retrieval_debug: {
+            history_window: { retrieval: 2, generation: 4 },
+            history_truncation: { retrieval_messages_dropped: 6 },
+            original_query: "standalone without a decision",
+          },
+        }}
+      />
+    );
+
+    await openInspector();
+
+    expect(screen.queryByText("Ran")).not.toBeInTheDocument();
+    expect(screen.queryByText("Window")).not.toBeInTheDocument();
+    expect(screen.queryByText("Messages dropped")).not.toBeInTheDocument();
+    expect(screen.queryByText("retrieval 2 · generation 4")).not.toBeInTheDocument();
+  });
+
+  it("renders present window without inventing a dropped count", async () => {
+    render(
+      <RetrievalInspector
+        data={{
+          question: "follow-up",
+          retrieval_debug: {
+            history_resolution_skipped_reason: "standalone_question",
+            history_window: { retrieval: 2 },
+          },
+        }}
+      />
+    );
+
+    await openInspector();
+
+    expect(screen.getByText("Skipped (standalone_question)")).toBeInTheDocument();
+    expect(screen.getByText("retrieval 2")).toBeInTheDocument();
+    expect(screen.queryByText("Messages dropped")).not.toBeInTheDocument();
   });
 });
 

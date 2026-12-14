@@ -1,4 +1,8 @@
-import type { ChatSource, RetrievalInspectorData } from "./api";
+import type {
+  ChatSource,
+  RetrievalDebugMetadata,
+  RetrievalInspectorData,
+} from "./api";
 
 function formatPageLocation(
   source: Pick<ChatSource, "page_number" | "page_end">,
@@ -306,6 +310,86 @@ export function inspectorRerankerFields(
   if (typeof fallback === "string" && fallback.length > 0) {
     fields.push({ label: "Fallback reason", value: fallback });
   }
+  return fields;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  if (value == null || typeof value !== "object" || Array.isArray(value)) {
+    return undefined;
+  }
+  return value as Record<string, unknown>;
+}
+
+function optionalNumber(value: unknown): number | undefined {
+  return typeof value === "number" && !Number.isNaN(value) ? value : undefined;
+}
+
+function formatWindowCounts(
+  retrieval?: number,
+  generation?: number,
+): string | null {
+  const parts: string[] = [];
+  if (retrieval !== undefined) {
+    parts.push(`retrieval ${retrieval}`);
+  }
+  if (generation !== undefined) {
+    parts.push(`generation ${generation}`);
+  }
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+export function hasHistoryDecision(
+  debug?: RetrievalDebugMetadata | Record<string, unknown> | null,
+): boolean {
+  if (!debug) return false;
+  return (
+    debug.history_resolution_applied === true ||
+    Boolean(debug.history_resolution_skipped_reason) ||
+    Boolean(debug.history_resolution_fallback_reason)
+  );
+}
+
+export function inspectorHistoryDiagnosticFields(
+  debug?: RetrievalDebugMetadata | Record<string, unknown> | null,
+): InspectorSourceField[] {
+  if (!hasHistoryDecision(debug) || !debug) {
+    return [];
+  }
+
+  const fields: InspectorSourceField[] = [];
+  const window = asRecord(debug.history_window);
+  if (window) {
+    const formatted = formatWindowCounts(
+      optionalNumber(window.retrieval),
+      optionalNumber(window.generation),
+    );
+    if (formatted) {
+      fields.push({ label: "Window", value: formatted });
+    }
+  }
+
+  const truncation = asRecord(debug.history_truncation);
+  if (truncation) {
+    const dropped = formatWindowCounts(
+      optionalNumber(truncation.retrieval_messages_dropped),
+      optionalNumber(truncation.generation_messages_dropped),
+    );
+    if (dropped) {
+      fields.push({ label: "Messages dropped", value: dropped });
+    }
+    if (truncation.generation_chars_truncated === true) {
+      fields.push({ label: "Generation truncated", value: "yes" });
+    }
+  }
+
+  const latencyMs = optionalNumber(debug.history_resolution_latency_ms);
+  if (latencyMs !== undefined) {
+    fields.push({
+      label: "Resolution latency",
+      value: formatLatencySeconds(latencyMs),
+    });
+  }
+
   return fields;
 }
 

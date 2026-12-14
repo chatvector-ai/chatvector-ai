@@ -8,6 +8,7 @@ import {
   formatLatencySeconds,
   hasInspectableRetrievalData,
   inspectorEffectiveConfigFields,
+  inspectorHistoryDiagnosticFields,
   inspectorMetadataFilterField,
   inspectorRerankerFields,
   inspectorScopeField,
@@ -117,6 +118,7 @@ export default function RetrievalInspector({ data, documentMap }: Props) {
     : [];
   const rerankerFields = reranker ? inspectorRerankerFields(reranker) : [];
   const timingStageFields = timingMs ? inspectorTimingStageFields(timingMs) : [];
+  const historyDiagnosticFields = inspectorHistoryDiagnosticFields(debug);
   const packedContext = packedContextFromDebug(debugRecord);
   const resolvedPreset =
     typeof debug?.resolved_preset === "string" && debug.resolved_preset
@@ -208,6 +210,13 @@ export default function RetrievalInspector({ data, documentMap }: Props) {
                   value={`Fallback (${debug.history_resolution_fallback_reason})`}
                 />
               )}
+              {historyDiagnosticFields.map((field) => (
+                <InspectorRow
+                  key={field.label}
+                  label={field.label}
+                  value={field.value}
+                />
+              ))}
               {debug?.history_resolved_query && (
                 <InspectorRow
                   label="Resolved query"
