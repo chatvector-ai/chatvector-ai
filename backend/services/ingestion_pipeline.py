@@ -85,6 +85,7 @@ from services.docx_extraction import (
     is_docx_filename,
 )
 from services.extraction_service import (
+    DocumentExtractionError,
     HTML_CONTENT_TYPES,
     MARKDOWN_CONTENT_TYPES,
     PageBoundary,
@@ -732,6 +733,13 @@ def _classify_ingestion_error(exc: Exception, stage: str) -> dict:
 
     if isinstance(exc, UploadPipelineError):
         return {"stage": exc.stage, "code": exc.code, "message": exc.message}
+
+    if isinstance(exc, DocumentExtractionError):
+        return {
+            "stage": stage,
+            "code": "unreadable_document",
+            "message": "The document could not be read.",
+        }
 
     if isinstance(exc, ProviderAuthError):
         return {

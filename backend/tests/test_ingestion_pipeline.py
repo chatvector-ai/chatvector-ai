@@ -693,6 +693,36 @@ async def test_process_document_markdown_ingests_to_completed(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_corrupt_pdf_marks_document_failed_as_unreadable_document():
+    pipeline = IngestionPipeline()
+    corrupt_pdf = b"%PDF-1.4 corrupt"
+
+    with patch(
+        "services.ingestion_pipeline.db.update_document_status", new=AsyncMock()
+    ) as mock_update, patch(
+        "services.ingestion_pipeline.db.delete_document_chunks", new=AsyncMock()
+    ), patch(
+        "services.ingestion_pipeline.db.store_chunks_with_embeddings", new=AsyncMock()
+    ) as mock_store:
+        with pytest.raises(DocumentExtractionError):
+            await pipeline.process_document_background(
+                doc_id="doc-corrupt-pdf",
+                file_name="corrupt.pdf",
+                content_type="application/pdf",
+                file_bytes=corrupt_pdf,
+                tenant_id="dev",
+            )
+
+    mock_store.assert_not_awaited()
+    error = mock_update.await_args_list[-1].kwargs["error"]
+    assert mock_update.await_args_list[-1].kwargs["status"] == "failed"
+    assert error["stage"] == "extracting"
+    assert error["code"] == "unreadable_document"
+    assert error["message"] == "The document could not be read."
+    assert "Stream has ended unexpectedly" not in error["message"]
+
+
+@pytest.mark.asyncio
 async def test_corrupt_markdown_marks_document_failed_without_storing_chunks():
     pipeline = IngestionPipeline()
 
@@ -981,6 +1011,17 @@ def test_classify_ingestion_error_maps_provider_timeout_error():
     assert result["code"] == "provider_timeout"
     assert result["stage"] == "embedding"
     assert "Request timed out" not in result["message"]
+
+
+def test_classify_ingestion_error_maps_document_extraction_error():
+    result = _classify_ingestion_error(
+        DocumentExtractionError("Failed to parse PDF content."),
+        "extracting",
+    )
+    assert result["code"] == "unreadable_document"
+    assert result["stage"] == "extracting"
+    assert result["message"] == "The document could not be read."
+    assert "Failed to parse PDF content." not in result["message"]
 
 
 def test_classify_ingestion_error_falls_back_for_unknown_exception():
