@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
+from services import query_service
 from services.history_window_experiment import (
     CORPUS_DECLARATION,
     CORPUS_DIR,
@@ -192,8 +193,25 @@ def test_expand_fillers_cycles_the_pool():
         filler_turn_count(5)
 
 
+def _production_resolver_system_instruction() -> str:
+    """Live resolver instruction: module constant on current main, else inlined."""
+    module_const = getattr(query_service, "_RESOLUTION_SYSTEM_INSTRUCTION", None)
+    if isinstance(module_const, str):
+        return module_const
+    for const in _call_standalone_resolution.__code__.co_consts:
+        if isinstance(const, str) and const.startswith(
+            "You are a query resolution assistant"
+        ):
+            return const
+    raise AssertionError(
+        "query_service no longer exposes the resolver system instruction"
+    )
+
+
 def test_resolver_system_instruction_is_copied_from_query_service():
-    assert _RESOLVER_SYSTEM_INSTRUCTION in _call_standalone_resolution.__code__.co_consts
+    # Production moved the literal out of _call_standalone_resolution into
+    # _RESOLUTION_SYSTEM_INSTRUCTION; co_consts is only the pre-extraction shape.
+    assert _RESOLVER_SYSTEM_INSTRUCTION == _production_resolver_system_instruction()
 
 
 def test_resolver_prompt_matches_production_history_formatting():
