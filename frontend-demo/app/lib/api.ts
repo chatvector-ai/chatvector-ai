@@ -326,6 +326,8 @@ const DOCUMENT_NOT_FOUND_MESSAGE =
   "Document not found. It may have been deleted.";
 const RATE_LIMITED_MESSAGE =
   "Too many requests — please wait a moment and try again.";
+const BACKEND_UNREACHABLE_MESSAGE =
+  `Cannot reach the ChatVector API at \`${API_BASE}\`. Check that the backend is running.`;
 const DELETE_CONFLICT_MESSAGE =
   "Can't remove while the document is queued or processing.";
 const DELETE_ERROR_MESSAGE = "Could not remove the document. Try again.";
@@ -415,7 +417,7 @@ export async function sendMessage(
     }
     throw new ChatError(
       "backend_unreachable",
-      "Cannot reach the server. Check your connection."
+      BACKEND_UNREACHABLE_MESSAGE
     );
   }
 
@@ -476,7 +478,7 @@ export async function* sendMessageStream(
     if (e instanceof DOMException && e.name === "AbortError") throw e;
     throw new ChatError(
       "backend_unreachable",
-      "Cannot reach the server. Check your connection."
+      BACKEND_UNREACHABLE_MESSAGE
     );
   }
 
@@ -890,7 +892,7 @@ async function postBatchChat(
   } catch {
     throw new ChatError(
       "backend_unreachable",
-      "Cannot reach the server. Check your connection."
+      BACKEND_UNREACHABLE_MESSAGE
     );
   }
 
@@ -1006,7 +1008,7 @@ async function sessionFetch(
   } catch {
     throw new ChatError(
       "backend_unreachable",
-      "Cannot reach the server. Check your connection."
+      BACKEND_UNREACHABLE_MESSAGE
     );
   }
 }
@@ -1212,7 +1214,7 @@ export async function submitAnswerFeedback(input: {
   } catch {
     throw new ChatError(
       "backend_unreachable",
-      "Cannot reach the server. Check your connection."
+      BACKEND_UNREACHABLE_MESSAGE
     );
   }
 
