@@ -166,6 +166,43 @@ class StandaloneResolutionCall:
     query: str
     failed: bool
     latency_ms: int
+    ambiguous: bool = False
+
+
+_RESOLUTION_SYSTEM_INSTRUCTION = (
+    "You are a query resolution assistant. Given a conversation history and a "
+    "follow-up question, rewrite the follow-up as a complete standalone question "
+    "that does not rely on context from the conversation. Resolve pronouns "
+    '("it", "they", "that", "she"), references ("the second option", '
+    '"the earlier plan", "that clause"), and omitted subjects by substituting '
+    "the prior entity they refer to. When the current question introduces a "
+    "named entity, keep that entity. Do not replace it with an entity that "
+    "appears only in prior turns. Preserve ordinals and the relation being "
+    "asked about; that relation is what the user is asking, not a nearby fact "
+    "from history. If the question is already standalone, return it unchanged. "
+    "Return only the rewritten question, nothing else."
+)
+_AMBIGUITY_ABSTAIN_INSTRUCTION = (
+    " If more than one named entity in the conversation is a plausible referent "
+    "and you cannot tell which one the user means, do not guess. Do not pick the "
+    "most recently named person or product. Do not ask a clarification question. "
+    "Reply with the single token AMBIGUOUS and nothing else. When exactly one "
+    "antecedent is clear, resolve it as usual."
+)
+_AMBIGUOUS_TOKEN = "ambiguous"
+
+
+def _resolution_system_instruction() -> str:
+    """Return the resolver system prompt, optionally with Experiment A abstain."""
+    if config.HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN:
+        return _RESOLUTION_SYSTEM_INSTRUCTION + _AMBIGUITY_ABSTAIN_INSTRUCTION
+    return _RESOLUTION_SYSTEM_INSTRUCTION
+
+
+def _is_ambiguous_resolution_text(text: str) -> bool:
+    """True when the resolver replied with the Experiment A abstain token."""
+    cleaned = text.strip().strip("\"'`").strip().rstrip(".").strip()
+    return cleaned.casefold() == _AMBIGUOUS_TOKEN
 
 
 async def _call_standalone_resolution(
@@ -177,21 +214,13 @@ async def _call_standalone_resolution(
     (``question_needs_history_resolution``) decides when a follow-up is worth
     the extra latency and token cost. A failed, timed-out, or empty response
     falls back to ``question`` and does not fail the chat.
+
+    When ``HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN`` is on and the model returns
+    the token AMBIGUOUS, the original question is kept and ``ambiguous`` is
+    set. That path does not ask a clarification question.
     """
     history_text = _format_history_context(history)
-    system_instruction = (
-        "You are a query resolution assistant. Given a conversation history and a "
-        "follow-up question, rewrite the follow-up as a complete standalone question "
-        "that does not rely on context from the conversation. Resolve pronouns "
-        '("it", "they", "that", "she"), references ("the second option", '
-        '"the earlier plan", "that clause"), and omitted subjects by substituting '
-        "the prior entity they refer to. When the current question introduces a "
-        "named entity, keep that entity. Do not replace it with an entity that "
-        "appears only in prior turns. Preserve ordinals and the relation being "
-        "asked about; that relation is what the user is asking, not a nearby fact "
-        "from history. If the question is already standalone, return it unchanged. "
-        "Return only the rewritten question, nothing else."
-    )
+    system_instruction = _resolution_system_instruction()
     user_text = (
         f"Conversation history:\n{history_text}\n\nFollow-up question: {question}"
     )
@@ -200,6 +229,12 @@ async def _call_standalone_resolution(
     latency_ms = int((time.perf_counter() - started) * 1000)
     if resolved is None:
         return StandaloneResolutionCall(query=question, failed=True, latency_ms=latency_ms)
+    if config.HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN and _is_ambiguous_resolution_text(
+        resolved
+    ):
+        return StandaloneResolutionCall(
+            query=question, failed=False, latency_ms=latency_ms, ambiguous=True
+        )
     return StandaloneResolutionCall(query=resolved, failed=False, latency_ms=latency_ms)
 
 
@@ -544,7 +579,11 @@ async def _resolve_with_policy(
     wording still counts as applied; ``history_resolved_query`` is omitted
     later when the text did not change. Gate skips and LLM failures are not
     applied. Failures set ``history_resolution_fallback_reason`` to
-    ``llm_failure`` and keep the original question for retrieval.
+    ``llm_failure`` and keep the original question for retrieval. When
+    Experiment A abstain is on, an ``AMBIGUOUS`` reply sets
+    ``history_resolution_fallback_reason`` to ``ambiguous`` and keeps the
+    original question; that is not a gate skip and does not add a second LLM
+    call.
     """
     messages = list(history or [])
     if not policy.run:
@@ -586,6 +625,16 @@ async def _resolve_with_policy(
             applied=False,
             skipped_reason=None,
             fallback_reason="llm_failure",
+            latency_ms=call.latency_ms,
+        )
+        return question, None, trace
+
+    if call.ambiguous:
+        trace = _history_trace_payload(
+            _observation_for(messages, observation, considered=messages),
+            applied=False,
+            skipped_reason=None,
+            fallback_reason="ambiguous",
             latency_ms=call.latency_ms,
         )
         return question, None, trace

@@ -22,6 +22,8 @@ from services.query_service import (
     QueryTransformResult,
     StandaloneResolutionCall,
     _call_standalone_resolution,
+    _is_ambiguous_resolution_text,
+    _resolution_system_instruction,
     question_needs_history_resolution,
     transform_query,
 )
@@ -1053,3 +1055,149 @@ def test_gate_does_not_match_negation_in_standalone_sentences():
         assert result[0] is False, (
             f"Gate incorrectly resolved standalone question with negation: {question!r}"
         )
+
+
+def test_ambiguous_resolution_token_is_strict():
+    assert _is_ambiguous_resolution_text("AMBIGUOUS") is True
+    assert _is_ambiguous_resolution_text(" ambiguous. ") is True
+    assert _is_ambiguous_resolution_text('"Ambiguous"') is True
+    assert _is_ambiguous_resolution_text("What is Jonah Voss's hourly fee?") is False
+    assert _is_ambiguous_resolution_text("AMBIGUOUS between Alpha and Beta") is False
+
+
+def test_ambiguity_abstain_prompt_stays_off_by_default():
+    instruction = _resolution_system_instruction()
+    _assert_resolution_instruction(instruction)
+    assert "AMBIGUOUS" not in instruction
+    assert "clarification question" not in instruction.casefold()
+
+
+def test_ambiguity_abstain_prompt_asks_for_token_when_enabled(monkeypatch):
+    _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
+    instruction = _resolution_system_instruction()
+    _assert_resolution_instruction(instruction)
+    lowered = instruction.casefold()
+    assert "ambiguous" in lowered
+    assert "do not guess" in lowered
+    assert "do not ask a clarification question" in lowered
+
+
+@pytest.mark.asyncio
+async def test_ambiguity_abstain_keeps_original_query_and_records_reason(monkeypatch):
+    _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
+    captured: dict = {}
+
+    async def fake_llm(system_instruction: str, user_text: str) -> str:
+        captured["instruction"] = system_instruction
+        return "AMBIGUOUS"
+
+    monkeypatch.setattr("services.query_service._llm_transform", fake_llm)
+    result = await transform_query(
+        "What is its hourly fee?",
+        history=[
+            {"role": "user", "content": "Who owns Product Alpha?"},
+            {"role": "assistant", "content": "Mira Calder."},
+            {"role": "user", "content": "Who owns Product Beta?"},
+            {"role": "assistant", "content": "Jonah Voss."},
+        ],
+        resolution_policy=HistoryResolutionPolicy(run=True, use_gate=True),
+    )
+
+    assert "do not guess" in captured["instruction"].casefold()
+    assert result.queries == ["What is its hourly fee?"]
+    assert result.history_resolved_query is None
+    debug = result.to_retrieval_debug()
+    assert debug["history_resolution_applied"] is False
+    assert debug["history_resolution_fallback_reason"] == "ambiguous"
+    assert "history_resolution_skipped_reason" not in debug
+    assert debug["history_resolution_latency_ms"] >= 0
+
+
+@pytest.mark.asyncio
+async def test_ambiguity_abstain_off_does_not_interpret_sentinel(monkeypatch):
+    _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=False)
+
+    async def fake_llm(system_instruction: str, user_text: str) -> str:
+        return "AMBIGUOUS"
+
+    monkeypatch.setattr("services.query_service._llm_transform", fake_llm)
+    result = await transform_query(
+        _PRONOUN,
+        history=_HISTORY,
+        resolution_policy=HistoryResolutionPolicy(run=True, use_gate=True),
+    )
+
+    assert result.queries == ["AMBIGUOUS"]
+    debug = result.to_retrieval_debug()
+    assert debug["history_resolution_applied"] is True
+    assert "history_resolution_fallback_reason" not in debug
+
+
+@pytest.mark.asyncio
+async def test_ambiguity_abstain_still_applies_clear_rewrite(monkeypatch):
+    _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
+
+    async def fake_llm(system_instruction: str, user_text: str) -> str:
+        return _RESOLVED
+
+    monkeypatch.setattr("services.query_service._llm_transform", fake_llm)
+    result = await transform_query(
+        _PRONOUN,
+        history=_HISTORY,
+        resolution_policy=HistoryResolutionPolicy(run=True, use_gate=True),
+    )
+
+    assert result.queries == [_RESOLVED]
+    debug = result.to_retrieval_debug()
+    assert debug["history_resolution_applied"] is True
+    assert debug["history_resolved_query"] == _RESOLVED
+    assert "history_resolution_fallback_reason" not in debug
+
+
+@pytest.mark.asyncio
+async def test_ambiguity_abstain_does_not_add_llm_call_on_standalone(monkeypatch):
+    _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
+
+    async def resolve_must_not_run(question: str, history: list[dict]) -> StandaloneResolutionCall:
+        raise AssertionError("standalone question must not call the resolution LLM")
+
+    monkeypatch.setattr("services.query_service._call_standalone_resolution", resolve_must_not_run)
+    result = await transform_query(
+        _STANDALONE,
+        history=_HISTORY,
+        resolution_policy=HistoryResolutionPolicy(run=True, use_gate=True),
+    )
+    debug = result.to_retrieval_debug()
+    assert result.queries == [_STANDALONE]
+    assert debug["history_resolution_skipped_reason"] == "standalone_question"
+    assert "history_resolution_fallback_reason" not in debug
+
+
+@pytest.mark.asyncio
+async def test_chat_ambiguity_abstain_keeps_original_retrieval_query(monkeypatch):
+    _patch_process_flags(
+        monkeypatch,
+        QUERY_TRANSFORMATION_ENABLED=False,
+        HISTORY_AWARE_RETRIEVAL_DEFAULT=True,
+        HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True,
+    )
+    captured: dict = {}
+
+    async def fake_llm(system_instruction: str, user_text: str) -> str:
+        return "AMBIGUOUS"
+
+    monkeypatch.setattr("services.query_service._llm_transform", fake_llm)
+    with _service_patches(_embed_capture(captured)):
+        result = await answer_question_for_document(
+            question=_PRONOUN,
+            doc_id="doc-1",
+            session_id="sess-1",
+            auth=TEST_AUTH,
+            debug_retrieval=True,
+        )
+
+    assert captured["texts"] == [_PRONOUN]
+    assert result["status"] == "ok"
+    assert result["retrieval_debug"]["history_resolution_fallback_reason"] == "ambiguous"
+    assert result["retrieval_debug"]["history_resolution_applied"] is False
+    assert "history_resolved_query" not in result["retrieval_debug"]
