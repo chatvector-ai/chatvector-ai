@@ -1,11 +1,11 @@
 # Experiment A: Ambiguity Policy
 
 - **Phase 6 Handle:** `P6-W4-A`
-- **Issue:** Closes #724
+- **Issue:** #724
 - **Category:** Wave 4 — Experiments and evaluation (Research / Decision Artifact)
-- **Status:** Complete (Decision: **MORE EVIDENCE**)
+- **Status:** Scaffolding (live 3-repeat comparison not run)
 
-> **Notice:** This document is an experiment decision artifact. Per the pre-registered requirements of #724, this issue does not authorize a production behavior change. Enabling the abstain path as a default, or asking clarification questions, requires a separate future issue.
+> **Notice:** This document is experiment scaffolding, not a completed decision artifact. Per the pre-registered requirements of #724, this issue does not authorize a production behavior change. A closing PR requires the live 3-repeat comparison against a same-commit baseline on the preserved corpus. Enabling the abstain path as a default, or asking clarification questions, requires a separate future issue after that comparison.
 
 ---
 
@@ -16,9 +16,11 @@ When two products, policies, or services are already in the conversation, the cu
 This experiment implemented, on the experiment branch only and **off by default**, a resolver prompt/handling change: if more than one plausible referent exists, the model returns the token `AMBIGUOUS`, the original user question is searched unchanged, and `retrieval_debug.history_resolution_fallback_reason` is set to `ambiguous`. Clarification questions are not generated.
 
 ### Decision
-**MORE EVIDENCE.**
+**Not recorded.**
 
-The handling is correct when the model abstains: unit tests keep the original query, flag `ambiguous`, leave clear antecedents resolved, and add **no** resolver calls on standalone controls. Live 3-repeat comparison against the preserved audit traces could not be run in this session (`raw_traces.json` is missing; the Wave 4 eval API is down; the shared Docker API has no LLM key). Pre-registered bars (1) and (4) are generation/live-resolver rates and remain unmeasured. Do not turn the flag on as a `main` default.
+The issue method requires a 3-repeat comparison of the experiment branch to a same-commit baseline on the preserved corpus. That run was not done (#723 still OPEN; `raw_traces.json` missing; §5.2). Pre-registered **MORE EVIDENCE** is "the model still guesses with both owners in generation history," which was not observed.
+
+Unit tests stub every ambiguity turn as `AMBIGUOUS`. They pin token handling (query unchanged, `fallback_reason=ambiguous`, no extra standalone calls) and do **not** measure adoption bars (1) or (4). Default-off `HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN` does not change production retrieval. Do not close #724 from this branch.
 
 ---
 
@@ -113,7 +115,7 @@ All five bars must hold in **all 3 live repeats** against the same-commit baseli
 | 4 | Ambiguity-set turns carry `ambiguous` | **≥ 80%** | 100% of 10 turns **when the mock returns `AMBIGUOUS`**. Live model rate unknown. | **Unevaluated** |
 | 5 | Added LLM calls on non-ambiguous turns | **0** | Pass in unit tests: standalone controls do not call the resolver; clear follow-ups still use the single existing gated call. Prompt change does not add a second call. | **Pass (unit)** |
 
-Issue instruction: if the model still guesses with both owners in generation history, record **more evidence** and open the clarification-question product decision separately. Live generation with both owners still in the window was not measured, so this experiment does not adopt and does not open a clarification-question issue.
+Issue instruction: if the model still guesses with both owners in generation history, record **more evidence** and open the clarification-question product decision separately. That condition was **not observed**. Live generation with both owners still in the window was not measured, so this branch does not adopt, does not record MORE EVIDENCE, and does not open a clarification-question issue.
 
 ---
 
