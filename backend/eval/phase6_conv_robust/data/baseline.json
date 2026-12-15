@@ -1,0 +1,37 @@
+{
+  "label": "baseline-v2-regenerated",
+  "generated_at": "2026-12-14",
+  "git_sha": "e7dbda729fc83dae0c5ac238d7be78867aa37769",
+  "api": "http://localhost:8000",
+  "corpus_key": "phase6-conv-robust",
+  "notes": "Regenerated after loss of Nov /tmp phase6_conv pack. Gate cues on main differ from audit SHA 54bec5ac.",
+  "historical_audit_sha": "54bec5ac17da542233b3bb3d7afc92a47effdc0f",
+  "historical_audit_metrics": {
+    "gate": "58/63",
+    "resolution": "26/33",
+    "standalone_contamination": "0/26"
+  },
+  "metrics": {
+    "gate": {
+      "correct": 63,
+      "total": 63,
+      "false_skips": 0,
+      "false_runs": 0
+    },
+    "resolution": {
+      "correct": 30,
+      "partial": 0,
+      "wrong": 4,
+      "total": 34
+    },
+    "standalone_false_resolution": {
+      "count": 0,
+      "eligible": 26
+    },
+    "ambiguity": {
+      "turns": 3,
+      "user_visible_ok": 3,
+      "resolver_abstained": 0
+    }
+  }
+}
