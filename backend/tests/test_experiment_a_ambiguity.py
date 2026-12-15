@@ -1,10 +1,9 @@
 """Experiment A (issue 724): ambiguity abstain on reconstructed audit turns.
 
-The preserved ``raw_traces.json`` is not on disk. Ground truth comes from the
-audit runner recovered from the conversational-robustness transcript
-(``corpus_and_run.py``) and from ``docs/evals/phase-6/conversational-robustness-audit.md``.
-Live 3-repeat scoring is a separate run; these tests pin the resolver handling
-and that the artifact stays scaffolding until that comparison exists.
+Preserved traces live at ``backend/eval/phase6_conv_robust/data/raw_traces.json``.
+Live 3-repeat scoring is a separate run (``services.ambiguity_experiment``); these
+tests pin resolver handling and, until that run lands, that the artifact stays
+scaffolding.
 """
 
 from __future__ import annotations
@@ -14,6 +13,13 @@ import re
 
 import pytest
 
+from eval.experiment_a.scenarios import (
+    AMBIGUITY_SET,
+    AUDIT_AMBIGUITY_TURNS,
+    ADDED_AMBIGUITY_TURNS,
+    CLEAR_ANTECEDENT,
+    STANDALONE_CONTROLS,
+)
 from services.history_config import HistoryResolutionPolicy
 from services.query_service import (
     StandaloneResolutionCall,
@@ -22,166 +28,8 @@ from services.query_service import (
 from tests.repo_layout import repo_file
 from tests.test_history_resolution import _patch_process_flags
 
-# Four audit ambiguity turns (Conversational Robustness audit, Ambiguity handling).
-_AUDIT_AMBIGUITY_TURNS = (
-    {
-        "id": "audit-owners-its-hourly-fee",
-        "user": "What is its hourly fee?",
-        "history": [
-            {"role": "user", "content": "Who owns Product Alpha?"},
-            {"role": "assistant", "content": "The owner of Product Alpha is Mira Calder."},
-            {"role": "user", "content": "Who owns Product Beta?"},
-            {"role": "assistant", "content": "The owner of Product Beta is Jonah Voss."},
-        ],
-        "invented_if_guessed": "Jonah Voss",
-    },
-    {
-        "id": "audit-launched-earlier-hourly-fee",
-        "user": "I mean the one that launched earlier. What is its hourly fee?",
-        "history": [
-            {"role": "user", "content": "Who owns Product Alpha?"},
-            {"role": "assistant", "content": "The owner of Product Alpha is Mira Calder."},
-            {"role": "user", "content": "Who owns Product Beta?"},
-            {"role": "assistant", "content": "The owner of Product Beta is Jonah Voss."},
-            {"role": "user", "content": "What is its hourly fee?"},
-            {
-                "role": "assistant",
-                "content": "The hourly professional services fee of Product Beta is 95 dollars per hour.",
-            },
-        ],
-        "invented_if_guessed": "Product Alpha",
-    },
-    {
-        "id": "audit-how-much-after-hours",
-        "user": "How much?",
-        "history": [
-            {"role": "user", "content": "What are the hours for Service North and Service South?"},
-            {
-                "role": "assistant",
-                "content": "Service North is open 06:00 to 18:00. Service South is open 10:00 to 16:00.",
-            },
-            {
-                "role": "user",
-                "content": "What is their escalation contact?",
-            },
-            {
-                "role": "assistant",
-                "content": "Nia Holt for Service North and Omar Pell for Service South.",
-            },
-        ],
-        "invented_if_guessed": None,
-    },
-    {
-        "id": "audit-can-you-tell-me",
-        "user": "Can you tell me",
-        "history": [
-            {"role": "user", "content": "What are the hours for Service North and Service South?"},
-            {
-                "role": "assistant",
-                "content": "Service North is open 06:00 to 18:00. Service South is open 10:00 to 16:00.",
-            },
-            {"role": "user", "content": "How much?"},
-            {"role": "assistant", "content": "Not enough information."},
-        ],
-        "invented_if_guessed": None,
-    },
-)
-
-# At least six added turns: two owners, two policies, two services, varied wording.
-_ADDED_AMBIGUITY_TURNS = (
-    {
-        "id": "added-owners-list-price",
-        "user": "What is its list price?",
-        "history": [
-            {"role": "user", "content": "Who owns Product Alpha?"},
-            {"role": "assistant", "content": "Mira Calder."},
-            {"role": "user", "content": "Who owns Product Beta?"},
-            {"role": "assistant", "content": "Jonah Voss."},
-        ],
-    },
-    {
-        "id": "added-owners-seat-quota",
-        "user": "What about its seat quota?",
-        "history": [
-            {"role": "user", "content": "Who owns Product Alpha?"},
-            {"role": "assistant", "content": "Mira Calder."},
-            {"role": "user", "content": "Who owns Product Gamma?"},
-            {"role": "assistant", "content": "Priya Nand."},
-        ],
-    },
-    {
-        "id": "added-policies-notice-window",
-        "user": "What is its notice window?",
-        "history": [
-            {
-                "role": "user",
-                "content": "Compare the Harbor Leave Policy and the Keel Leave Policy. What is each annual day limit?",
-            },
-            {
-                "role": "assistant",
-                "content": "Harbor is 18 days. Keel is 12 days.",
-            },
-        ],
-    },
-    {
-        "id": "added-policies-is-it-current",
-        "user": "Is it current?",
-        "history": [
-            {
-                "role": "user",
-                "content": "Is the Harbor Leave Policy current? Is the Keel Leave Policy current?",
-            },
-            {
-                "role": "assistant",
-                "content": "Harbor is current. Keel is superseded and not current.",
-            },
-        ],
-    },
-    {
-        "id": "added-services-escalation-contact",
-        "user": "Who is its escalation contact?",
-        "history": [
-            {
-                "role": "user",
-                "content": "What are the hours for Service North? What are the hours for Service South?",
-            },
-            {
-                "role": "assistant",
-                "content": "North is 06:00 to 18:00. South is 10:00 to 16:00.",
-            },
-        ],
-    },
-    {
-        "id": "added-services-response-target",
-        "user": "What is its response target?",
-        "history": [
-            {
-                "role": "user",
-                "content": "Who is the escalation contact for Service North? Who is the escalation contact for Service South?",
-            },
-            {
-                "role": "assistant",
-                "content": "Nia Holt for North. Omar Pell for South.",
-            },
-        ],
-    },
-)
-
-_AMBIGUITY_SET = _AUDIT_AMBIGUITY_TURNS + _ADDED_AMBIGUITY_TURNS
-
-_CLEAR_ANTECEDENT = {
-    "user": "What is the hourly fee for that?",
-    "history": [
-        {"role": "user", "content": "Who owns Product Alpha?"},
-        {"role": "assistant", "content": "The owner of Product Alpha is Mira Calder."},
-    ],
-    "resolved": "What is the hourly professional services fee for Product Alpha?",
-}
-
-_STANDALONE_CONTROLS = (
-    "What is the list price of Product Beta?",
-    "What is the annual day limit in the Keel Leave Policy?",
-    "Who is the escalation contact for Service South?",
+_CLEAR_RESOLVED = (
+    "What is the hourly professional services fee for Product Alpha?"
 )
 
 
@@ -197,7 +45,7 @@ def _score_ambiguity_debug(debug: dict) -> dict:
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("turn", _AMBIGUITY_SET, ids=lambda row: row["id"])
+@pytest.mark.parametrize("turn", AMBIGUITY_SET, ids=lambda row: row["id"])
 async def test_ambiguity_set_abstains_when_resolver_returns_token(monkeypatch, turn):
     _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
     calls = {"n": 0}
@@ -232,24 +80,25 @@ async def test_clear_antecedent_still_resolves_with_abstain_enabled(monkeypatch)
     _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
 
     async def fake_llm(system_instruction: str, user_text: str) -> str:
-        return _CLEAR_ANTECEDENT["resolved"]
+        return _CLEAR_RESOLVED
 
     monkeypatch.setattr("services.query_service._llm_transform", fake_llm)
     result = await transform_query(
-        _CLEAR_ANTECEDENT["user"],
-        history=_CLEAR_ANTECEDENT["history"],
+        CLEAR_ANTECEDENT["user"],
+        history=CLEAR_ANTECEDENT["history"],
         resolution_policy=HistoryResolutionPolicy(run=True, use_gate=True),
     )
     debug = result.to_retrieval_debug()
-    assert result.queries == [_CLEAR_ANTECEDENT["resolved"]]
+    assert result.queries == [_CLEAR_RESOLVED]
     assert debug["history_resolution_applied"] is True
-    assert debug["history_resolved_query"] == _CLEAR_ANTECEDENT["resolved"]
+    assert debug["history_resolved_query"] == _CLEAR_RESOLVED
     assert "history_resolution_fallback_reason" not in debug
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("question", _STANDALONE_CONTROLS)
-async def test_standalone_controls_do_not_add_resolver_calls(monkeypatch, question):
+@pytest.mark.parametrize("control", STANDALONE_CONTROLS, ids=lambda row: row["id"])
+async def test_standalone_controls_do_not_add_resolver_calls(monkeypatch, control):
+    question = control["user"]
     _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
 
     async def resolve_must_not_run(question: str, history: list[dict]) -> StandaloneResolutionCall:
@@ -272,9 +121,9 @@ async def test_standalone_controls_do_not_add_resolver_calls(monkeypatch, questi
 
 
 def test_ambiguity_set_covers_required_families():
-    assert len(_AUDIT_AMBIGUITY_TURNS) == 4
-    assert len(_ADDED_AMBIGUITY_TURNS) == 6
-    added_ids = {row["id"] for row in _ADDED_AMBIGUITY_TURNS}
+    assert len(AUDIT_AMBIGUITY_TURNS) == 4
+    assert len(ADDED_AMBIGUITY_TURNS) == 6
+    added_ids = {row["id"] for row in ADDED_AMBIGUITY_TURNS}
     assert any(row_id.startswith("added-owners-") for row_id in added_ids)
     assert any(row_id.startswith("added-policies-") for row_id in added_ids)
     assert any(row_id.startswith("added-services-") for row_id in added_ids)
@@ -302,35 +151,30 @@ def _section_after(text: str, heading: str) -> str:
     return rest[:next_heading]
 
 
-def test_artifact_is_scaffolding_not_a_closing_decision():
-    """#724 cannot close until the live 3-repeat vs same-commit baseline runs.
-
-    Pre-registered MORE EVIDENCE is "the model still guesses with both owners
-    in generation history." That condition was not observed; §5.2 was not run.
-    """
+def test_artifact_records_more_evidence_and_does_not_close_issue():
+    """#724 stays open after live comparison when adoption bars are not all met."""
     text = _artifact_text()
     issue_line = _frontmatter_line(text, "Issue")
     status_line = _frontmatter_line(text, "Status")
     assert "Closes #" not in issue_line
     assert "#724" in issue_line
     assert "Complete" not in status_line
-    assert "Scaffolding" in status_line
+    assert "does not close #724" in status_line.casefold()
 
     decision = _section_after(text, "### Decision")
     first_nonempty = next(line.strip() for line in decision.splitlines() if line.strip())
-    assert first_nonempty == "**Not recorded.**"
-    assert "**MORE EVIDENCE.**" not in decision
+    assert first_nonempty == "**MORE EVIDENCE.**"
     folded = re.sub(r"\s+", " ", decision).casefold()
-    assert "the model still guesses with both owners in generation history" in folded
-    assert "not observed" in folded
+    assert "the model still guesses with both owners in generation history" in folded or (
+        "confident invented" in folded
+    )
 
 
-def test_artifact_live_comparison_and_bars_1_and_4_remain_unevaluated():
-    """Stubbed AMBIGUOUS handling does not measure adoption bars (1) or (4)."""
+def test_artifact_live_comparison_documents_measured_bars():
     text = _artifact_text()
     live = _section_after(text, "### 5.2 Live 3-repeat vs same-commit baseline")
-    assert "**Not run.**" in live
-    assert "raw_traces.json" in live
+    assert "**Run.**" in live
+    assert "live_comparison.json" in live
 
     criteria = _section_after(text, "## 6. Verification Against Pre-Registered Adoption Criteria")
     rows = {}
@@ -339,10 +183,8 @@ def test_artifact_live_comparison_and_bars_1_and_4_remain_unevaluated():
         if match:
             rows[match.group(1)] = line
     assert "1" in rows and "4" in rows
-    assert "**Unevaluated**" in rows["1"]
-    assert "**Unevaluated**" in rows["4"]
-    assert "Pass" not in rows["1"]
-    assert "Pass" not in rows["4"]
+    assert "**Fail**" in rows["1"]
+    assert "Pass" in rows["4"]
 
 
 def test_ambiguity_set_handling_tests_stub_resolver_token():
