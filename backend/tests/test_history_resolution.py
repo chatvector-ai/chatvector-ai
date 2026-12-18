@@ -1085,11 +1085,9 @@ def test_ambiguity_abstain_prompt_asks_for_token_when_enabled(monkeypatch):
 @pytest.mark.asyncio
 async def test_ambiguity_abstain_keeps_original_query_and_records_reason(monkeypatch):
     _patch_process_flags(monkeypatch, HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN=True)
-    captured: dict = {}
 
     async def fake_llm(system_instruction: str, user_text: str) -> str:
-        captured["instruction"] = system_instruction
-        return "AMBIGUOUS"
+        raise AssertionError("pre-check should abstain without calling the resolver LLM")
 
     monkeypatch.setattr("services.query_service._llm_transform", fake_llm)
     result = await transform_query(
@@ -1102,8 +1100,6 @@ async def test_ambiguity_abstain_keeps_original_query_and_records_reason(monkeyp
         ],
         resolution_policy=HistoryResolutionPolicy(run=True, use_gate=True),
     )
-
-    assert "do not guess" in captured["instruction"].casefold()
     assert result.queries == ["What is its hourly fee?"]
     assert result.history_resolved_query is None
     debug = result.to_retrieval_debug()

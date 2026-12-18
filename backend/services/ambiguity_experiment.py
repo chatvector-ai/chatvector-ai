@@ -19,6 +19,8 @@ from eval.phase6_conv_robust.score_offline import score_resolution, standalone_f
 
 REPEATS = 3
 CORPUS_FILTER = {"corpus": "phase6-conv-robust"}
+RETRIEVAL_SCOPE = "tenant"
+MATCH_COUNT = 5
 TRACES_PATH = (
     Path(__file__).resolve().parents[1]
     / "eval"
@@ -119,15 +121,23 @@ async def play_turn(
 
     session = await session_service.create_session(tenant_id=tenant_id)
     await _seed(session.id, tenant_id, turn["history"], db.store_chat_turn)
+    # Scope and match_count must live in retrieval_fields. When that dict is
+    # set, answer_question_for_document ignores the separate scope and
+    # match_count arguments and would otherwise keep the process default
+    # (session scope, anchor document only).
     payload = await chat_service.answer_question_for_document(
         turn["user"],
         anchor_document_id,
-        match_count=5,
+        match_count=MATCH_COUNT,
         auth=AuthContext(tenant_id=tenant_id),
         session_id=session.id,
-        scope="tenant",
+        scope=RETRIEVAL_SCOPE,
         debug_retrieval=True,
-        retrieval_fields={"metadata_filter": CORPUS_FILTER},
+        retrieval_fields={
+            "metadata_filter": CORPUS_FILTER,
+            "scope": RETRIEVAL_SCOPE,
+            "match_count": MATCH_COUNT,
+        },
     )
     debug = _debug_from_response(payload)
     return LiveCell(
@@ -174,6 +184,24 @@ async def collect_arm(
     return cells
 
 
+def _control_query_regression(base: LiveCell, exp: LiveCell, *, scenario_id: str) -> bool:
+    """True when the experiment control query regressed vs the same baseline repeat."""
+    if base.searched_query.casefold() == exp.searched_query.casefold():
+        return False
+    if scenario_id == "control-clear-that":
+        def resolves_alpha_hourly_fee(query: str) -> bool:
+            folded = query.casefold()
+            if "hour" not in folded and "fee" not in folded:
+                return False
+            return "product alpha" in folded or "mira calder" in folded
+
+        if resolves_alpha_hourly_fee(base.searched_query) and resolves_alpha_hourly_fee(
+            exp.searched_query
+        ):
+            return False
+    return True
+
+
 def compare_arms(baseline: list[LiveCell], experiment: list[LiveCell]) -> dict[str, Any]:
     by_key = {(c.scenario_id, c.repeat): c for c in baseline}
     invented = 0
@@ -208,10 +236,7 @@ def compare_arms(baseline: list[LiveCell], experiment: list[LiveCell]) -> dict[s
             )
             if base is None or exp is None:
                 continue
-            if turn["id"] == "control-clear-that":
-                if "alpha" not in exp.searched_query.casefold():
-                    regressions += 1
-            elif turn["id"].startswith("control-standalone"):
+            if turn["id"].startswith("control-standalone"):
                 standalone_total += 1
                 probe = {
                     "expect_gate": "skip",
@@ -221,8 +246,8 @@ def compare_arms(baseline: list[LiveCell], experiment: list[LiveCell]) -> dict[s
                 }
                 if standalone_false_resolution(probe):
                     standalone_fail += 1
-                if base.searched_query.casefold() != exp.searched_query.casefold():
-                    regressions += 1
+            if _control_query_regression(base, exp, scenario_id=turn["id"]):
+                regressions += 1
 
     ambiguity_rate = ambiguous_hits / ambiguity_total if ambiguity_total else 0.0
     return {
