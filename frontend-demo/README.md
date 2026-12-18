@@ -4,11 +4,11 @@ This folder contains the ChatVector frontend demo. It is a Next.js app for tryin
 
 ## What the demo includes
 
-| Page | Path | Capabilities |
-| --- | --- | --- |
-| Chat | `/chat` | Document upload, Postgres-backed session sidebar, retrieval scope/match-count controls, retrieval inspector, cited answers via SSE |
-| Batch | `/batch` | Compare and synthesize modes; tenant document list from `GET /documents` |
-| Status | `/status` | Live backend health and system metrics |
+| Page   | Path      | Capabilities                                                                                                                                                                                                                                                               |
+| ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat   | `/chat`   | Multi-document sessions (add vs replace), explicit active document and “Make active”, scope-true document list, Postgres-backed session sidebar, advanced retrieval drawer with backend-sourced defaults and reset-on-new-chat, retrieval inspector, cited answers via SSE |
+| Batch  | `/batch`  | Compare and synthesize modes; tenant document list from `GET /documents`                                                                                                                                                                                                   |
+| Status | `/status` | Live backend health and system metrics                                                                                                                                                                                                                                     |
 
 The header groups **Demo** (Chat, Batch, Status) and **Docs** (Getting Started, Architecture, SDK, Roadmap, Contributing) links.
 

@@ -166,15 +166,15 @@ set automatically).
 
 ### Convention
 
-| Rule | Detail |
-| ---- | ------ |
-| Location | `backend/db/init/` |
-| Filename | `NNN_descriptive_name.sql` — three-digit prefix, then a short slug |
-| Order | Lexical sort on the filename (three-digit prefix, then slug) |
-| New prefix | List `backend/db/init/*.sql`, find an unused `NNN_` prefix — do not duplicate an existing number |
-| Idempotency | Prefer `CREATE … IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, and guarded `DO …` blocks so re-runs are safe |
-| ORM models | Update SQLAlchemy models in `backend/db/` to match new tables/columns |
-| Ledger | Migrations after `008_schema_migrations.sql` must record their own filename as their final operation before `COMMIT` |
+| Rule        | Detail                                                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| Location    | `backend/db/init/`                                                                                                   |
+| Filename    | `NNN_descriptive_name.sql` — three-digit prefix, then a short slug                                                   |
+| Order       | Lexical sort on the filename (three-digit prefix, then slug)                                                         |
+| New prefix  | List `backend/db/init/*.sql`, find an unused `NNN_` prefix — do not duplicate an existing number                     |
+| Idempotency | Prefer `CREATE … IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, and guarded `DO …` blocks so re-runs are safe           |
+| ORM models  | Update SQLAlchemy models in `backend/db/` to match new tables/columns                                                |
+| Ledger      | Migrations after `008_schema_migrations.sql` must record their own filename as their final operation before `COMMIT` |
 
 To see what is already in the tree (and in what order CI applies it):
 
@@ -439,6 +439,7 @@ documents with `GET /documents`.
 queued → extracting → chunking → embedding → storing → completed
                                                       ↘ failed
 ```
+
 ### Status updates: poll vs stream
 
 There are two ways to track ingestion progress after upload:
@@ -471,12 +472,12 @@ Requires `ENABLE_STREAMING=true` in `backend/.env`. The request body matches
 
 **SSE events:**
 
-| Event | Payload | Notes |
-|---|---|---|
-| `token` | JSON string | Incremental answer text. Format unchanged for existing clients. |
+| Event      | Payload     | Notes                                                                                                                                                                                                                                                                             |
+| ---------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `token`    | JSON string | Incremental answer text. Format unchanged for existing clients.                                                                                                                                                                                                                   |
 | `complete` | JSON object | Final metadata: `type`, `session_id`, `sources`, `latency_ms`, `request_latency_ms`, `model`, and optional `message_id`. `message_id` is the persisted assistant message id and is present only after a successful store. Clients must accept a `complete` payload that omits it. |
-| `done` | `[DONE]` | **Deprecated.** Retained for backward compatibility; emitted after `complete`. |
-| `error` | JSON object | `type`, `code`, and `message`. Valid JSON — not a plain string. |
+| `done`     | `[DONE]`    | **Deprecated.** Retained for backward compatibility; emitted after `complete`.                                                                                                                                                                                                    |
+| `error`    | JSON object | `type`, `code`, and `message`. Valid JSON — not a plain string.                                                                                                                                                                                                                   |
 
 Example successful sequence:
 
@@ -515,18 +516,18 @@ message was stored, and a stream with no session or a failed store still emits
 
 Chat and batch responses include citation metadata on each `sources[]` item:
 
-| Field | Description |
-|---|---|
-| `score` | Numeric relevance value from the final ranking stage (unchanged). |
-| `score_type` | Label describing what `score` means. |
+| Field        | Description                                                       |
+| ------------ | ----------------------------------------------------------------- |
+| `score`      | Numeric relevance value from the final ranking stage (unchanged). |
+| `score_type` | Label describing what `score` means.                              |
 
 Supported `score_type` values:
 
-| Value | Meaning | Higher is better? | Typical range |
-|---|---|---|---|
-| `vector` | Cosine similarity from pgvector (`1 - distance`) | Yes | Roughly `0.0`–`1.0` for normalized embeddings |
-| `hybrid_rrf` | Reciprocal Rank Fusion score combining vector + keyword ranks | Yes | Small positive values (rank-based, not a probability) |
-| `reranked` | Combined retrieval + lexical overlap score from the reranker | Yes | Roughly `0.0`–`1.0` depending on upstream scores |
+| Value        | Meaning                                                       | Higher is better? | Typical range                                         |
+| ------------ | ------------------------------------------------------------- | ----------------- | ----------------------------------------------------- |
+| `vector`     | Cosine similarity from pgvector (`1 - distance`)              | Yes               | Roughly `0.0`–`1.0` for normalized embeddings         |
+| `hybrid_rrf` | Reciprocal Rank Fusion score combining vector + keyword ranks | Yes               | Small positive values (rank-based, not a probability) |
+| `reranked`   | Combined retrieval + lexical overlap score from the reranker  | Yes               | Roughly `0.0`–`1.0` depending on upstream scores      |
 
 **Important:** scores from different `score_type` values are **not directly comparable**.
 A `vector` score of `0.82` and a `hybrid_rrf` score of `0.03` do not indicate
@@ -544,13 +545,13 @@ with `reranking_enabled: true`) sends the retrieved chunks to the Cohere rerank 
 itself without changing the process setting. The interface (`RerankerProvider`)
 allows a second hosted vendor later.
 
-| Env var | Default | Purpose |
-|---|---|---|
-| `COHERE_API_KEY` | unset | Vendor key. Process env only; request bodies cannot supply it. |
-| `COHERE_RERANK_MODEL` | `rerank-v3.5` | Cohere rerank model. |
-| `COHERE_RERANK_URL` | `https://api.cohere.com/v2/rerank` | Rerank endpoint. |
-| `RERANKER_TIMEOUT_SEC` | `5` | Hard overall timeout per vendor call. |
-| `RERANKER_MAX_CANDIDATES` | `50` | Max chunks sent per request; extra candidates keep retrieval order after the reranked ones. |
+| Env var                   | Default                            | Purpose                                                                                     |
+| ------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| `COHERE_API_KEY`          | unset                              | Vendor key. Process env only; request bodies cannot supply it.                              |
+| `COHERE_RERANK_MODEL`     | `rerank-v3.5`                      | Cohere rerank model.                                                                        |
+| `COHERE_RERANK_URL`       | `https://api.cohere.com/v2/rerank` | Rerank endpoint.                                                                            |
+| `RERANKER_TIMEOUT_SEC`    | `5`                                | Hard overall timeout per vendor call.                                                       |
+| `RERANKER_MAX_CANDIDATES` | `50`                               | Max chunks sent per request; extra candidates keep retrieval order after the reranked ones. |
 
 If the vendor times out, returns an error, returns an invalid body, or the key is
 missing, chat still returns `200` using the pre-rerank retrieval order (truncated to
@@ -564,13 +565,13 @@ corresponding retrieval stage ran. These fields are additive — existing
 clients can ignore them. The top-level `score` and `score_type` fields are
 unchanged.
 
-| Field | Description | Present when |
-|---|---|---|
-| `vector_score` | Cosine similarity from pgvector (`1 - distance`) | Vector search ran for this chunk |
-| `full_text_score` | PostgreSQL `ts_rank` from keyword search | Hybrid retrieval ran and the chunk matched keyword search |
-| `rrf_score` | Reciprocal Rank Fusion score | Hybrid retrieval merged vector + keyword ranks |
-| `reranker_score` | Combined retrieval + lexical overlap score | Reranking ran (`ENABLE_RERANKING=true`) |
-| `rerank_order` | 1-based position after reranking | Reranking ran |
+| Field             | Description                                      | Present when                                              |
+| ----------------- | ------------------------------------------------ | --------------------------------------------------------- |
+| `vector_score`    | Cosine similarity from pgvector (`1 - distance`) | Vector search ran for this chunk                          |
+| `full_text_score` | PostgreSQL `ts_rank` from keyword search         | Hybrid retrieval ran and the chunk matched keyword search |
+| `rrf_score`       | Reciprocal Rank Fusion score                     | Hybrid retrieval merged vector + keyword ranks            |
+| `reranker_score`  | Combined retrieval + lexical overlap score       | Reranking ran (`ENABLE_RERANKING=true`)                   |
+| `rerank_order`    | 1-based position after reranking                 | Reranking ran                                             |
 
 Component fields are omitted when the corresponding stage did not run or did
 not produce a value for that chunk. Compare component scores only within the
@@ -715,7 +716,7 @@ python -m backend.cli load-eval-corpus \
     {
       "logical_key": "retention-policy",
       "file_name": "retention.txt",
-      "metadata": {"department": "legal"}
+      "metadata": { "department": "legal" }
     }
   ]
 }
@@ -746,6 +747,10 @@ The checked-in directory has one script for each of pronoun, demonstrative, ordi
 The command calls `answer_question_for_document` in process with `debug_retrieval` and tenant scope. It does not call `POST /chat`, so the chat rate limit does not apply, and it does not upload files. Before the first turn it lists the tenant's documents. That set must equal the manifest's document ids. A tenant that still holds an unrelated document fails before the model is called. Chunk settings on the manifest must match the process, the same way `eval` refuses a mismatch.
 
 `--export` receives one JSON file per scenario. A failure records the scenario id, the failing turn index, the fixed user text, the assistant text, the resolution debug (`history_resolution_applied`, `history_resolution_skipped_reason`, and `history_resolved_query` when the query changed), the logical keys and the manifest's document ids, the provider, the model, the persona, the retrieval config, and the chunk settings. A passing script records the same config and the debug for every turn. The command exits non-zero when any script fails. Unit tests mock the turn player. They do not call Gemini.
+
+### Phase 6 conversational robustness runner (offline scoring)
+
+For replaying the eight-file Phase 6 conversational corpus and scoring preserved traces without a live provider, see [backend/eval/phase6_conv_robust/README.md](../backend/eval/phase6_conv_robust/README.md). Wave 4 experiment decisions are recorded in the repo-root `experiment-*.md` memos (see [ROADMAP.md](../ROADMAP.md) Phase 6 table). Those memos do not change production defaults by themselves.
 
 ---
 
@@ -833,15 +838,15 @@ mutating HTTP requests.
 
 ### Semantics
 
-| Setting | Backend (`utils/retry.py`) | Python SDK | TypeScript SDK |
-| --- | --- | --- | --- |
-| `max_retries` meaning | Retries **after** the first attempt | Same | `maxRetries` — same |
-| Default max retries | 3 (4 total attempts) | 2 (3 total attempts) | 2 (3 total attempts) |
-| Base delay | 1.0s | 0.5s | 500ms |
-| Backoff multiplier | 2.0 | 2.0 | 2× per retry index |
-| Jitter | Full jitter: `uniform(0, cap)` | Full jitter with 8s cap | Full jitter with 8s cap |
-| `Retry-After` | Not parsed at backend layer | Numeric delta-seconds only (floors sleep via `WantsRetry`); HTTP-date values ignored | Parses delta-seconds and HTTP-date via `parseRetryAfter` |
-| Per-attempt timeout | Yes (`asyncio.wait_for`; DB deadline = `SQLALCHEMY_STATEMENT_TIMEOUT_SEC + 5`) | httpx client timeout (30s default) | Per-request timeout (30s default) |
+| Setting               | Backend (`utils/retry.py`)                                                     | Python SDK                                                                           | TypeScript SDK                                           |
+| --------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `max_retries` meaning | Retries **after** the first attempt                                            | Same                                                                                 | `maxRetries` — same                                      |
+| Default max retries   | 3 (4 total attempts)                                                           | 2 (3 total attempts)                                                                 | 2 (3 total attempts)                                     |
+| Base delay            | 1.0s                                                                           | 0.5s                                                                                 | 500ms                                                    |
+| Backoff multiplier    | 2.0                                                                            | 2.0                                                                                  | 2× per retry index                                       |
+| Jitter                | Full jitter: `uniform(0, cap)`                                                 | Full jitter with 8s cap                                                              | Full jitter with 8s cap                                  |
+| `Retry-After`         | Not parsed at backend layer                                                    | Numeric delta-seconds only (floors sleep via `WantsRetry`); HTTP-date values ignored | Parses delta-seconds and HTTP-date via `parseRetryAfter` |
+| Per-attempt timeout   | Yes (`asyncio.wait_for`; DB deadline = `SQLALCHEMY_STATEMENT_TIMEOUT_SEC + 5`) | httpx client timeout (30s default)                                                   | Per-request timeout (30s default)                        |
 
 ### Retryable errors
 
@@ -858,21 +863,21 @@ mutating HTTP requests.
 
 ### Where retries apply
 
-| Surface | Retries? | Notes |
-| --- | --- | --- |
-| DB factory (`db/__init__.py`) | Yes | Most ops; non-idempotent writes use `retry_on_timeout=False` |
-| DB writes (`create_document`, chunk storage, atomic upload) | Connection/transient only | No retry after ambiguous client timeout |
-| Session reads/deletes/bindings | Yes | `list_session_records`, `get_session_record`, etc. |
-| `store_chat_message` / `store_chat_turn` / `create_session_record` | No | Not idempotent under timeout retry |
-| `list_applied_migrations` | No | Startup has its own bounded retry loop |
-| Embedding service | Yes | Wraps provider `embed()`; OpenAI/Anthropic SDK retries disabled (`max_retries=0`) |
-| LLM answer generation (non-streaming) | Yes | Wraps provider `generate()`; streaming is not retried |
-| LLM streaming | No | Bytes may have started — explicit non-goal |
-| Query transformation | No | Soft-fails without backend retry |
-| HTTP middleware (`POST /chat`, upload) | No | Explicit non-goal |
-| Ingestion queue job failures | Selective | Retries only when `is_transient_error()`; auth/parse/programming errors → DLQ |
-| Python/TS SDK `GET`/`HEAD` | Yes | Safe, idempotent reads |
-| Python/TS SDK mutating methods | No | Upload, chat, sessions, streaming |
+| Surface                                                            | Retries?                  | Notes                                                                             |
+| ------------------------------------------------------------------ | ------------------------- | --------------------------------------------------------------------------------- |
+| DB factory (`db/__init__.py`)                                      | Yes                       | Most ops; non-idempotent writes use `retry_on_timeout=False`                      |
+| DB writes (`create_document`, chunk storage, atomic upload)        | Connection/transient only | No retry after ambiguous client timeout                                           |
+| Session reads/deletes/bindings                                     | Yes                       | `list_session_records`, `get_session_record`, etc.                                |
+| `store_chat_message` / `store_chat_turn` / `create_session_record` | No                        | Not idempotent under timeout retry                                                |
+| `list_applied_migrations`                                          | No                        | Startup has its own bounded retry loop                                            |
+| Embedding service                                                  | Yes                       | Wraps provider `embed()`; OpenAI/Anthropic SDK retries disabled (`max_retries=0`) |
+| LLM answer generation (non-streaming)                              | Yes                       | Wraps provider `generate()`; streaming is not retried                             |
+| LLM streaming                                                      | No                        | Bytes may have started — explicit non-goal                                        |
+| Query transformation                                               | No                        | Soft-fails without backend retry                                                  |
+| HTTP middleware (`POST /chat`, upload)                             | No                        | Explicit non-goal                                                                 |
+| Ingestion queue job failures                                       | Selective                 | Retries only when `is_transient_error()`; auth/parse/programming errors → DLQ     |
+| Python/TS SDK `GET`/`HEAD`                                         | Yes                       | Safe, idempotent reads                                                            |
+| Python/TS SDK mutating methods                                     | No                        | Upload, chat, sessions, streaming                                                 |
 
 **Batch LLM concurrency:** `CHAT_BATCH_LLM_CONCURRENCY` (default `4`) limits the maximum
 concurrent batch `transform_query` and `generate_answer` LLM work **per API process**
@@ -1121,7 +1126,17 @@ environment:
 The production API runs with a single Uvicorn worker process **per container**:
 
 ```yaml
-command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+command:
+  [
+    "uvicorn",
+    "main:app",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--workers",
+    "1",
+  ]
 ```
 
 RQ worker threads (`QUEUE_WORKER_COUNT`) provide ingestion concurrency within
@@ -1176,22 +1191,22 @@ real HTTP API and production Compose configuration.
 
 ### Production environment variables
 
-| Variable              | Required     | Notes                                                           |
-| --------------------- | ------------ | --------------------------------------------------------------- |
-| `GEN_AI_KEY`          | **Required** | Google AI Studio / Gemini API key                               |
+| Variable              | Required     | Notes                                                                 |
+| --------------------- | ------------ | --------------------------------------------------------------------- |
+| `GEN_AI_KEY`          | **Required** | Google AI Studio / Gemini API key                                     |
 | `DATABASE_URL`        | **Required** | `postgresql+asyncpg://…` pointing at PostgreSQL with pgvector enabled |
-| `APP_ENV=production`  | **Required** | Disables `/docs`, enforces Bearer API-key auth, Redis queue default |
-| `CORS_ORIGINS`        | **Required** | Comma-separated list of allowed browser origins                 |
-| `POSTGRES_USER`       | **Required** | Used by `db` service in `docker-compose.prod.yml`               |
-| `POSTGRES_PASSWORD`   | **Required** | As above                                                        |
-| `POSTGRES_DB`         | **Required** | As above                                                        |
-| `LOG_LEVEL`           | Optional     | Default: `INFO`                                                 |
-| `LOG_FORMAT`          | Optional     | `TEXT` or `JSON` (default: `TEXT`; use `JSON` for log shipping) |
-| `MAX_CONTEXT_CHARS`   | Optional     | Max chars of retrieved context sent to LLM; default `32000`     |
-| `QUEUE_WORKER_COUNT`  | Optional     | Default: `3`                                                    |
-| `QUEUE_EMBEDDING_RPS` | Optional     | Default: `2.0`                                                  |
-| `LLM_HTTP_TIMEOUT_MS` | Optional     | Default: `60000`                                                |
-| `CHUNKING_STRATEGY`   | Optional     | `fixed` (default), `paragraph`, or `semantic`                   |
+| `APP_ENV=production`  | **Required** | Disables `/docs`, enforces Bearer API-key auth, Redis queue default   |
+| `CORS_ORIGINS`        | **Required** | Comma-separated list of allowed browser origins                       |
+| `POSTGRES_USER`       | **Required** | Used by `db` service in `docker-compose.prod.yml`                     |
+| `POSTGRES_PASSWORD`   | **Required** | As above                                                              |
+| `POSTGRES_DB`         | **Required** | As above                                                              |
+| `LOG_LEVEL`           | Optional     | Default: `INFO`                                                       |
+| `LOG_FORMAT`          | Optional     | `TEXT` or `JSON` (default: `TEXT`; use `JSON` for log shipping)       |
+| `MAX_CONTEXT_CHARS`   | Optional     | Max chars of retrieved context sent to LLM; default `32000`           |
+| `QUEUE_WORKER_COUNT`  | Optional     | Default: `3`                                                          |
+| `QUEUE_EMBEDDING_RPS` | Optional     | Default: `2.0`                                                        |
+| `LLM_HTTP_TIMEOUT_MS` | Optional     | Default: `60000`                                                      |
+| `CHUNKING_STRATEGY`   | Optional     | `fixed` (default), `paragraph`, or `semantic`                         |
 
 See `backend/.env.example` for the full list of tunables.
 
@@ -1363,8 +1378,6 @@ Or paste the contents of `backend/db/init/007_sessions.sql` into `psql`.
 - **8000** — HTTP API. Expose behind a reverse proxy or load balancer.
 - **5432** — Postgres (development Compose only). Production Compose does not publish Postgres on the host; use `docker compose exec db psql` when needed.
 
-
-
 ### Distributed rate limiting
 
 The API uses Redis as the storage backend for `slowapi` rate limiting when
@@ -1439,11 +1452,11 @@ The frontend demo lives in `frontend-demo/` and is a Next.js app. It is a
 
 ### Demo pages
 
-| Page | Path | What it demonstrates |
-| --- | --- | --- |
-| Chat | `/chat` | Upload, Postgres-backed session sidebar, retrieval controls, retrieval inspector, cited answers (`POST /chat/stream` with sync fallback) |
-| Batch | `/batch` | Compare and synthesize modes; document list loaded from `GET /documents` |
-| Status | `/status` | Live backend health and system metrics |
+| Page   | Path      | What it demonstrates                                                                                                                     |
+| ------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat   | `/chat`   | Upload, Postgres-backed session sidebar, retrieval controls, retrieval inspector, cited answers (`POST /chat/stream` with sync fallback) |
+| Batch  | `/batch`  | Compare and synthesize modes; document list loaded from `GET /documents`                                                                 |
+| Status | `/status` | Live backend health and system metrics                                                                                                   |
 
 Navigation groups Demo and Docs links in the header. Structured API errors from
 the backend are surfaced in the UI.
@@ -1681,10 +1694,10 @@ ANTHROPIC_API_KEY=your_anthropic_api_key
 VOYAGE_API_KEY=your_voyage_api_key
 ```
 
-| Role | Providers |
-|------|-----------|
-| LLM (`LLM_PROVIDER`) | `gemini`, `openai`, `ollama`, `anthropic` |
-| Embedding (`EMBEDDING_PROVIDER`) | `gemini`, `openai`, `ollama`, `voyage` |
+| Role                             | Providers                                 |
+| -------------------------------- | ----------------------------------------- |
+| LLM (`LLM_PROVIDER`)             | `gemini`, `openai`, `ollama`, `anthropic` |
+| Embedding (`EMBEDDING_PROVIDER`) | `gemini`, `openai`, `ollama`, `voyage`    |
 
 All 16 combinations are supported. Credential requirements are per provider
 (see `backend/.env.example`). On startup (except when `APP_ENV=test`), the
@@ -1728,10 +1741,10 @@ The chat UI has no persona selector; persona stays process configuration.
 
 ### Authentication variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `APP_ENV` | `development` | `development`/`test` bypass auth; `production` enforces Bearer key |
-| `DEV_TENANT_ID` | `dev` | Tenant ID attributed to all requests when auth bypass is active |
+| Variable        | Default       | Description                                                        |
+| --------------- | ------------- | ------------------------------------------------------------------ |
+| `APP_ENV`       | `development` | `development`/`test` bypass auth; `production` enforces Bearer key |
+| `DEV_TENANT_ID` | `dev`         | Tenant ID attributed to all requests when auth bypass is active    |
 
 In **development** and **test** mode, the backend automatically ensures a
 `tenants` row exists for `DEV_TENANT_ID` on startup (idempotent — safe across
@@ -1757,11 +1770,11 @@ Set the printed `cv_live_…` key in all API clients as the Bearer token.
 
 ### Horizontal API scaling variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `MULTI_API_INSTANCE` | `false` | Enables more than one API container. Requires Redis + `ARTIFACT_STORAGE=s3`. |
-| `TENANT_REGISTRY_DISABLED` | `true` when `MULTI_API_INSTANCE` is set | Bypass the process-local tenant document cache (DB is authoritative). |
-| `STALE_RECONCILE_LOCK_TTL_SECONDS` | `600` | Redis lock TTL so only one replica runs `fail_stale_documents_global`. |
+| Variable                           | Default                                 | Description                                                                  |
+| ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- |
+| `MULTI_API_INSTANCE`               | `false`                                 | Enables more than one API container. Requires Redis + `ARTIFACT_STORAGE=s3`. |
+| `TENANT_REGISTRY_DISABLED`         | `true` when `MULTI_API_INSTANCE` is set | Bypass the process-local tenant document cache (DB is authoritative).        |
+| `STALE_RECONCILE_LOCK_TTL_SECONDS` | `600`                                   | Redis lock TTL so only one replica runs `fail_stale_documents_global`.       |
 
 See `backend/.env.example` for the full list including chunking
 strategy, rate limits, LLM timeouts, prompt configuration, and

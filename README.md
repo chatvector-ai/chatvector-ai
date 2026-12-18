@@ -64,13 +64,13 @@ The goal is to offer a **developer-focused RAG engine** you can deploy as a serv
 
 ChatVector is designed as a **production-ready backend service**, not a general-purpose framework. Here's how it compares:
 
-| Aspect | **ChatVector (This Project)** | **General AI Framework (e.g., LangChain)** |
-| :--- | :--- | :--- |
-| **Primary Goal** | Deliver a **deployable backend service** for document intelligence. | Provide **modular components** to build a wide variety of AI applications. |
-| **Out-of-the-Box Experience** | A fully functional FastAPI service with logging, testing, rate limiting, and a clean API. | A collection of tools and abstractions you must wire together and productionize. |
-| **Architecture** | **Batteries-included, opinionated engine.** Get a working system for one use case. | **Modular building blocks.** Assemble and customize components for many use cases. |
-| **Best For** | Developers, startups, or teams who need a **document Q&A API now** and want to focus on their application layer. | Developers and researchers building novel, complex AI agents or exploring multiple LLM patterns from the ground up. |
-| **Path to Production** | **Short.** Configure, deploy, and integrate via API. Built-in observability, rate limiting, and scaling patterns. | **Long.** Requires significant additional work on API layers, monitoring, deployment, and performance tuning. |
+| Aspect                        | **ChatVector (This Project)**                                                                                     | **General AI Framework (e.g., LangChain)**                                                                          |
+| :---------------------------- | :---------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------ |
+| **Primary Goal**              | Deliver a **deployable backend service** for document intelligence.                                               | Provide **modular components** to build a wide variety of AI applications.                                          |
+| **Out-of-the-Box Experience** | A fully functional FastAPI service with logging, testing, rate limiting, and a clean API.                         | A collection of tools and abstractions you must wire together and productionize.                                    |
+| **Architecture**              | **Batteries-included, opinionated engine.** Get a working system for one use case.                                | **Modular building blocks.** Assemble and customize components for many use cases.                                  |
+| **Best For**                  | Developers, startups, or teams who need a **document Q&A API now** and want to focus on their application layer.  | Developers and researchers building novel, complex AI agents or exploring multiple LLM patterns from the ground up. |
+| **Path to Production**        | **Short.** Configure, deploy, and integrate via API. Built-in observability, rate limiting, and scaling patterns. | **Long.** Requires significant additional work on API layers, monitoring, deployment, and performance tuning.       |
 
 ---
 
@@ -92,6 +92,7 @@ ChatVector is designed for:
 ChatVector is a backend-first RAG engine with strong defaults. History-aware sessions, vector retrieval, and cited answers work without extra configuration. Hybrid search, reranking, query rewrite/expand/step-back, metadata filters, named presets, the embedding cache, webhooks, and experimental GraphRAG stay off until you turn them on.
 
 **Ingestion and documents**
+
 - PDF, plain text, Markdown, HTML, and DOCX, with a pluggable extractor registry
 - Flat document metadata and exact-match / `in` retrieval filters, scoped to the tenant (under session scope, narrows within the active document; under tenant scope, searches matching documents across the tenant)
 - In-place replacement (`replace_document_id`) that keeps the last good content retrievable until cutover; this is not historical versioning
@@ -101,6 +102,7 @@ ChatVector is a backend-first RAG engine with strong defaults. History-aware ses
 - Idempotency keys on `POST /upload` and `POST /sessions` (no automatic SDK POST retries)
 
 **Retrieval and chat**
+
 - Session-scoped retrieval by default, or tenant-wide scope
 - Separate retrieval-history and generation-history windows
 - Gated follow-up resolution: ambiguous follow-ups use prior turns; standalone questions and topic switches do not spend an extra LLM call
@@ -110,6 +112,7 @@ ChatVector is a backend-first RAG engine with strong defaults. History-aware ses
 - Retrieval evaluation CLI (`python -m backend.cli eval`) over the real retrieval path; it does not generate answers and bypasses the embedding cache unless you opt in
 
 **Platform**
+
 - PostgreSQL/pgvector via SQLAlchemy; pluggable LLM and embedding providers
 - Bearer API keys and tenant isolation in production; auth bypass only in development/test
 - One API process per container by default; multiple API containers are supported with Redis, S3 artifacts, and `MULTI_API_INSTANCE=true`
@@ -118,17 +121,21 @@ ChatVector is a backend-first RAG engine with strong defaults. History-aware ses
 
 GraphRAG (`ENABLE_GRAPH_RETRIEVAL`) is experimental and default-off. It does not change retrieval unless enabled, and it is not the production retrieval architecture. See [backend/rfcs/graph-retrieval.md](backend/rfcs/graph-retrieval.md).
 
+Comparative follow-ups that do not name the attribute being compared (for example “which policy is stricter?” without referring to annual day limits) can miss numeric-fact chunks even when those facts are in the corpus. That is a documented retrieval-language limitation, not a history-resolution bug. See [experiment-c-comparative.md](experiment-c-comparative.md) and [ROADMAP.md](ROADMAP.md).
+
 Feedback (`POST /feedback`) records tenant-scoped signals. It does not retune retrieval.
 
 See [documentation/content/getting-started.md](documentation/content/getting-started.md) for a first run and [documentation/content/api-reference.md](documentation/content/api-reference.md) for request shapes.
 
-**Frontend Demo**
-- Document upload with live pipeline stage display and ingestion SSE progress
+**Frontend Demo** (reference client — behavior should match README and the API)
+
+- Document upload with live pipeline stage display and ingestion SSE progress; **Add document** vs **Replace** when a session already has files
+- One **active document** per session (session scope searches only that file); **Make active** on other session rows; scope-true list labels for session vs tenant scope
 - RAG chat with `/chat/stream` SSE (fallback to `POST /chat` when streaming is disabled)
-- Source citations, retrieval controls, and retrieval inspector
+- Source citations, advanced retrieval drawer (inherited defaults from the backend, override count, reset on new chat), and retrieval inspector with eligible-document debug
 - Batch compare and synthesize demos (document list from `GET /documents`)
 - Live system status page
-- Structured API error display and grouped Demo/Docs navigation
+- Structured API error display (including metadata-filter and soft-error copy) and grouped Demo/Docs navigation
 - Postgres-backed session sidebar with dark/light theme
 
 ---
@@ -265,17 +272,17 @@ Useful for SSH sessions, CI, or when you prefer to open URLs yourself.
 
 ### Useful commands
 
-| Command | Purpose |
-|---|---|
-| `make quickstart` | Create env, pause for credentials, then start everything |
-| `make setup` | Create env files, install dependencies, and build Docker images |
-| `make` | Start backend + frontend, open browser tabs (default) |
-| `make dev` | Start backend + frontend without opening tabs |
-| `make backend` | Start only the backend Docker stack |
-| `make frontend` | Start only the frontend demo |
-| `make open` | Open the frontend and API docs URLs |
-| `make stop` | Stop this repo's frontend process and Docker services |
-| `make help` | Show all Make commands |
+| Command           | Purpose                                                         |
+| ----------------- | --------------------------------------------------------------- |
+| `make quickstart` | Create env, pause for credentials, then start everything        |
+| `make setup`      | Create env files, install dependencies, and build Docker images |
+| `make`            | Start backend + frontend, open browser tabs (default)           |
+| `make dev`        | Start backend + frontend without opening tabs                   |
+| `make backend`    | Start only the backend Docker stack                             |
+| `make frontend`   | Start only the frontend demo                                    |
+| `make open`       | Open the frontend and API docs URLs                             |
+| `make stop`       | Stop this repo's frontend process and Docker services           |
+| `make help`       | Show all Make commands                                          |
 
 **Notes:**
 
@@ -295,14 +302,14 @@ Useful for SSH sessions, CI, or when you prefer to open URLs yourself.
 
 ### Extra Docker Commands
 
-| Command | Purpose |
-|---|---|
-| `docker compose up` | Start containers without rebuilding |
-| `docker compose down` | Stop containers, preserve data |
-| `docker compose down -v` | Stop containers and delete all DB data |
-| `docker compose up --build` | Rebuild containers after code changes |
-| `docker compose logs -f api` | Follow API logs in real time |
-| `docker compose exec db psql -U postgres` | Connect to Postgres directly |
+| Command                                   | Purpose                                |
+| ----------------------------------------- | -------------------------------------- |
+| `docker compose up`                       | Start containers without rebuilding    |
+| `docker compose down`                     | Stop containers, preserve data         |
+| `docker compose down -v`                  | Stop containers and delete all DB data |
+| `docker compose up --build`               | Rebuild containers after code changes  |
+| `docker compose logs -f api`              | Follow API logs in real time           |
+| `docker compose exec db psql -U postgres` | Connect to Postgres directly           |
 
 Or use the Makefile shortcuts above — run `make help` for the full list.
 
@@ -340,6 +347,7 @@ A synchronous Python client covers upload, status polling, non-streaming and str
 ```bash
 pip install ./sdk/python
 ```
+
 ```python
 from chatvector import ChatVectorClient
 

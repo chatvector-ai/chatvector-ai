@@ -1,6 +1,8 @@
 # ChatVector Development Roadmap
 
-The shipped product is a backend-first RAG engine: PDF, text, Markdown, HTML, and DOCX ingestion; session-aware retrieval by default; optional hybrid search, reranking, metadata filters, and presets; Python and TypeScript SDKs; ingestion jobs, webhooks, and horizontal API deployment. GraphRAG is experimental and off by default. The sections below are the historical plan, not a list of missing features.
+The shipped product is a backend-first RAG engine: PDF, text, Markdown, HTML, and DOCX ingestion; gated history-aware follow-ups; optional hybrid search, reranking, metadata filters, and presets; Python and TypeScript SDKs; ingestion jobs, webhooks, and horizontal API deployment. GraphRAG is experimental and off by default.
+
+**Current focus:** Phase 6 (product truthfulness and reference UI honesty) is complete. The sections below record what shipped in each phase. Items under “Remaining” in older phases are still open follow-ups unless noted otherwise.
 
 This document outlines the current development focus and future direction of the ChatVector project. It is intended for contributors to quickly understand priorities and pick up tasks.
 
@@ -77,7 +79,7 @@ A focused stabilization pass based on a backend audit conducted ahead of Phase 3
 
 ---
 
-## Phase 3 — Platform Evolution (Mostly Shipped)
+## Phase 3 — Platform Evolution (Complete)
 
 ### North Star
 
@@ -261,9 +263,10 @@ Build on the platform foundation to improve response quality and expand develope
 
 **Inspection and observability tooling**
 
-- Query transformation visualization (opt-in debug metadata beyond current `retrieval_debug` payloads)
 - Ingestion SSE client in the TypeScript SDK (sync Python `iter_document_status` is available)
 - Per-component citation score fields on SDK `ChatSource` models (API already returns them)
+
+Phase 6 extended `retrieval_debug` (for example eligible document ids), improved the reference retrieval inspector, and documented soft-error handling. Query-transformation UX beyond the existing debug payload is still optional follow-up work.
 
 ---
 
@@ -346,5 +349,76 @@ Progress toward the Phase 3 north star:
 - Frontend demo: chat, batch compare/synthesize, status, retrieval controls, retrieval inspector with component scores
 - Tenant document listing (`GET /documents`) for batch and integrators
 - Durable Postgres-backed session metadata (sessions table + session_documents table; fully persistent)
-- **Remaining:** Redis-backed distributed rate-limit storage across workers
-- **In progress:** Documentation site, examples, and advanced inspection tooling
+- **Remaining:** Redis-backed distributed rate-limit storage across workers; broader examples coverage on the docs site; ingestion SSE client in the TypeScript SDK; typed per-component citation fields on SDK source models
+
+---
+
+## Phase 4 — Gated conversation retrieval (Complete)
+
+Phase 4 made session follow-ups **selective instead of universal**: a deterministic gate decides when to spend an LLM call on history resolution. Standalone questions and topic switches skip resolution; ambiguous follow-ups can still resolve against recent turns.
+
+**Delivered**
+
+- Regex gate ahead of history-resolution LLM (`standalone_question`, `topic_switch`, `compare_skip`, and related skip reasons in `retrieval_debug`)
+- Per-request `history` overrides (retrieval and generation windows, `history_aware_retrieval`)
+- Chat, stream, and batch parity for history configuration and debug fields
+- Brinewick conversational eval harness (`python -m backend.cli eval-conversations`) for multi-turn regression scripts
+- Experimental GraphRAG prototype behind `ENABLE_GRAPH_RETRIEVAL` (default off; not required for this phase — see [backend/rfcs/graph-retrieval.md](backend/rfcs/graph-retrieval.md))
+
+**Outcome:** Retrieval stays on a clean query while generation still receives bounded session context; follow-ups do not automatically rewrite every standalone question.
+
+---
+
+## Phase 5 — Product quality validation (Complete)
+
+Structured audits against the running engine and reference UI (fresh-clone onboarding, realistic RAG Q&A, conversational robustness, and product-reality journeys). These runs produced baseline metrics and a prioritized gap list; they did not ship new product surfaces.
+
+**Outcome:** Confirmed strong retrieval and answer quality on realistic question sets; identified documentation, demo UI, and small deterministic gaps that became Phase 6.
+
+---
+
+## Phase 6 — Product truthfulness and reference UI honesty (Complete)
+
+**North star:** Make ChatVector tell the truth about itself — public copy, docs, and the reference frontend must match README behavior and the running backend. **Simple by default, powerful when explicitly enabled.**
+
+### Delivered
+
+**Public truthfulness and docs**
+
+- Homepage and in-app Getting Started aligned with README (providers, formats, optional hybrid/reranking, no over-claiming correctness)
+- `make quickstart` as the primary onboarding path; Ollama-from-Docker documented (`host.docker.internal`, default models, startup validation limits)
+- Migration guidance without a rotting SQL file inventory ([DEVELOPMENT.md](DEVELOPMENT.md))
+- Example `backend/retrieval_presets.example.json` (not enabled by default)
+- API reference and SDK docs: HTTP 200 does not imply `status=ok`; `embedding_invalid_api_key` and related soft-error codes documented; examples check `status`
+
+**Reference chat UI (`frontend-demo`)**
+
+- Explicit **active document** per session (`sessionStorage`, one `doc_id` per request)
+- **Add document** vs **Replace**; **Make active** on session rows; scope-true labels (session vs tenant)
+- Tenant-scope metadata filters no longer require the chip document to match the filter
+- Advanced retrieval drawer: inherited defaults from `GET /retrieval/presets`, override count, **Reset to defaults**, reset on **New chat**
+- Retrieval inspector: deduplicated score rows, hide no-op sections, history window / drop diagnostics; eligible document ids in `retrieval_debug`
+
+**Engine**
+
+- Expanded history-gate cues (ordinals, `other <noun>`, negation/correction families) with standalone-negative regression tests and Brinewick scenario coverage
+- Query-embedding auth failures return structured `embedding_invalid_api_key` on sync, stream, and batch (no new HTTP status)
+
+**Evaluation (decision artifacts, not production defaults)**
+
+- Checked-in conversational robustness runner: [backend/eval/phase6_conv_robust/](backend/eval/phase6_conv_robust/)
+- Phase 6 experiment memos at repo root: [experiment-a-ambiguity.md](experiment-a-ambiguity.md), [experiment-b-history-window.md](experiment-b-history-window.md), [experiment-c-comparative.md](experiment-c-comparative.md), [experiment-d-persisted-trace.md](experiment-d-persisted-trace.md), [experiment-e-packed-context.md](experiment-e-packed-context.md)
+
+| Experiment                            | Decision                             | Production impact               |
+| ------------------------------------- | ------------------------------------ | ------------------------------- |
+| A — ambiguity abstain                 | ADOPT (flag stays default off)       | Enable via separate issue       |
+| B — larger default history window     | REJECT                               | Keep 6-message retrieval window |
+| C — comparative `stricter` follow-ups | Documented limitation                | No retrieval retune in Phase 6  |
+| D — persisted retrieval debug         | ADOPT option 2                       | Separate storage issue          |
+| E — packed-context observability      | ADOPT option 2 (`packed` on sources) | Separate API issue              |
+
+**Known limitation (Experiment C):** Comparative questions that name two entities but not the numeric attribute (for example “which policy is stricter?” without “annual day limit”) may miss the underlying facts even when those facts are in the corpus. Fixing that class of query is follow-up work, not a default retune.
+
+**Explicit non-goals (unchanged):** Hybrid-by-default, GraphRAG promotion, SaaS admin UI, session-sidebar scaling, OCR/Office beyond DOCX, and production changes from experiment ADOPT rows without follow-up issues.
+
+**Outcome:** Default path remains upload → ask → cited answer; advanced controls stay explicit. Docs and the demo describe the same product the API delivers.

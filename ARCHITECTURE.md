@@ -33,6 +33,7 @@ ChatVector uses a layered architecture:
 Client → API Layer → Service Layer → Database Abstraction → PostgreSQL (pgvector)
 
 The system is designed for:
+
 - Production parity between development and production environments
 - Clean separation of concerns across layers
 - Resilience against transient failures
@@ -43,9 +44,11 @@ The system is designed for:
 ## Database Strategy Pattern
 
 An abstract base class defines the contract:
+
 - `DatabaseService` (`db/base.py`)
 
 One implementation:
+
 - `SQLAlchemyService` — all environments (PostgreSQL/pgvector via asyncpg)
 
 `DATABASE_URL` controls the target PostgreSQL instance. Any PostgreSQL host with pgvector enabled is supported: local Docker, managed services (Neon, RDS, Cloud SQL, Supabase Postgres via direct connection string), or self-hosted.
@@ -53,6 +56,7 @@ One implementation:
 The factory in `backend/db/__init__.py` always returns `SQLAlchemyService`. Most DB operations are wrapped with selective retry logic at the factory layer; non-idempotent chat/session writes are intentionally excluded. See [DEVELOPMENT.md — Where retries apply](DEVELOPMENT.md#where-retries-apply).
 
 This ensures:
+
 - No direct DB coupling in business logic
 - Consistent behavior across development, test, and production
 - Hybrid retrieval (pgvector + PostgreSQL full-text) works in all environments
@@ -145,10 +149,10 @@ When enabled:
 
 ## Development vs Production
 
-| Environment | Database                                    | Implementation    |
-| ----------- | ------------------------------------------- | ----------------- |
-| Development | PostgreSQL (local Docker via DATABASE_URL)  | SQLAlchemyService |
-| Test        | PostgreSQL (local Docker via DATABASE_URL)  | SQLAlchemyService |
+| Environment | Database                                     | Implementation    |
+| ----------- | -------------------------------------------- | ----------------- |
+| Development | PostgreSQL (local Docker via DATABASE_URL)   | SQLAlchemyService |
+| Test        | PostgreSQL (local Docker via DATABASE_URL)   | SQLAlchemyService |
 | Production  | PostgreSQL/pgvector (any host, DATABASE_URL) | SQLAlchemyService |
 
 `APP_ENV` controls auth bypass, docs suppression, queue backend defaults, and production behavior — but no longer selects the database implementation. `DATABASE_URL` is the single configuration point for the database in all environments.
@@ -164,12 +168,14 @@ work — text extraction, chunking, embedding, and storage — happens in the
 background via an async queue.
 
 ### Status flow
+
 ```
 queued → extracting → chunking → embedding → storing → completed
                                                       ↘ failed (→ DLQ after max retries)
 ```
 
 ### Upload flow
+
 ```
 Client                   API                       Worker pool
   │                       │                             │
@@ -198,6 +204,7 @@ Client                   API                       Worker pool
 An async in-memory `asyncio.Queue` decouples upload from processing.
 
 **Key properties:**
+
 - Bounded queue (`QUEUE_MAX_SIZE`, default 100) — uploads beyond capacity return 503
 - Redis backend capacity is an approximate bound under highly concurrent enqueues; the in-memory queue enforces capacity atomically within the process
 - Worker pool (`QUEUE_WORKER_COUNT`, default 3, max 5)
@@ -207,6 +214,7 @@ An async in-memory `asyncio.Queue` decouples upload from processing.
 - Transient failures retry up to `QUEUE_JOB_MAX_RETRIES` times, then move to DLQ
 
 **Dead-letter queue (DLQ):**
+
 - In-memory only — cleared on server restart
 - Lightweight records only (no file bytes)
 - Inspectable via `GET /queue/stats`
@@ -242,11 +250,11 @@ Redis lock (`chatvector:stale-reconcile-lock`) so only one instance runs
 
 Chunking is configurable via `CHUNKING_STRATEGY` env var.
 
-| Strategy | Description |
-| --- | --- |
-| `fixed` (default) | Fixed-size chunks with overlap via `RecursiveCharacterTextSplitter` |
-| `paragraph` | Splits on blank lines and heading boundaries; respects `CHUNK_SIZE` as a ceiling |
-| `semantic` | Sentence-aware grouping using NLTK tokenizer with regex fallback |
+| Strategy          | Description                                                                      |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `fixed` (default) | Fixed-size chunks with overlap via `RecursiveCharacterTextSplitter`              |
+| `paragraph`       | Splits on blank lines and heading boundaries; respects `CHUNK_SIZE` as a ceiling |
+| `semantic`        | Sentence-aware grouping using NLTK tokenizer with regex fallback                 |
 
 All strategies produce in-memory chunk metadata during ingestion: `page_number`,
 `character_offset_start`, `character_offset_end`, and `chunk_index`. Paragraph
@@ -275,10 +283,10 @@ explicit topic switches skip that extra LLM call. Setting the default to
 `false` restores the previous coupling: resolution runs only when query
 transformation is enabled, and then for every non-empty history window.
 
-| Strategy | Description |
-| --- | --- |
-| `rewrite` | LLM rephrases the question for better retrieval |
-| `expand` | Generates 2 alternative phrasings; retrieves and deduplicates across all |
+| Strategy   | Description                                                                  |
+| ---------- | ---------------------------------------------------------------------------- |
+| `rewrite`  | LLM rephrases the question for better retrieval                              |
+| `expand`   | Generates 2 alternative phrasings; retrieves and deduplicates across all     |
 | `stepback` | Identifies the broader concept; retrieves on both original and broader query |
 
 All strategies degrade gracefully — if the LLM call fails, the original
@@ -329,16 +337,18 @@ See [DEVELOPMENT.md — Retry behavior](DEVELOPMENT.md#retry-behavior) for the
 full cross-surface contract and audit checklist.
 
 **`retry_async` features:**
+
 - Per-attempt timeout via `asyncio.wait_for` (DB: `SQLALCHEMY_STATEMENT_TIMEOUT_SEC + 5`)
 - `retry_on_timeout=False` on non-idempotent DB writes
 - Exponential backoff with full jitter — `random.uniform(0, cap)` prevents thundering herd
 - `asyncio.TimeoutError` retried by default except when `retry_on_timeout=False`
 - Provider rate limits, timeouts, and connection errors detected by structured exception types
 - Non-transient errors (4xx validation failures, generic `ProviderError`) fail fast without retry
-- `max_retries` means retries *after* the first attempt — `max_retries=3` makes 4 total attempts
+- `max_retries` means retries _after_ the first attempt — `max_retries=3` makes 4 total attempts
 - OpenAI/Anthropic SDK internal retries disabled (`max_retries=0`); backend owns retry policy
 
 **Where retries apply:**
+
 - DB factory operations (with per-operation exceptions documented in DEVELOPMENT.md)
 - Embedding and non-streaming LLM answer generation use shared defaults (`DEFAULT_MAX_RETRIES=3`)
 - Streaming LLM responses are not retried after bytes may have started
@@ -365,17 +375,17 @@ rate-limit key. In development/test, optional IP fallback applies only when
 `RATE_LIMIT_DEV_IP_FALLBACK=true` and no tenant is present on the request.
 Production never silently falls back to IP-based limiting.
 
-| Endpoint | Default limit |
-| --- | --- |
-| `POST /upload` | 20/hour |
-| `POST /chat` | 30/minute |
-| `POST /chat/batch` | 10/minute |
-| `GET /status` | 10/minute |
-| `GET /queue/stats` | 10/minute |
-| `GET /documents` | 120/minute |
-| `GET /documents/{id}/status` | 120/minute |
-| `DELETE /documents/{id}` | 60/hour |
-| `POST /feedback`, `GET /feedback` | 60/minute |
+| Endpoint                          | Default limit |
+| --------------------------------- | ------------- |
+| `POST /upload`                    | 20/hour       |
+| `POST /chat`                      | 30/minute     |
+| `POST /chat/batch`                | 10/minute     |
+| `GET /status`                     | 10/minute     |
+| `GET /queue/stats`                | 10/minute     |
+| `GET /documents`                  | 120/minute    |
+| `GET /documents/{id}/status`      | 120/minute    |
+| `DELETE /documents/{id}`          | 60/hour       |
+| `POST /feedback`, `GET /feedback` | 60/minute     |
 
 All limits are configurable via env vars (`RATE_LIMIT_*`).
 429 responses return `{"detail": {"code": "rate_limited", "message": "..."}}`.
@@ -389,12 +399,12 @@ temporarily unreachable; ingestion still requires Redis via RQ.
 These limiters are **not** Redis-backed and remain process-local (each replica
 enforces its own cap):
 
-| Limiter | Setting | Scope |
-| --- | --- | --- |
-| Embedding token bucket | `QUEUE_EMBEDDING_RPS` | Per API process, across that process's queue workers |
-| Retrieval semaphore | `RETRIEVAL_MAX_CONCURRENCY` | Per API process |
-| Batch LLM semaphore | `CHAT_BATCH_LLM_CONCURRENCY` | Per API process |
-| SQLAlchemy retrieval semaphore | `SQLALCHEMY_RETRIEVAL_CONCURRENCY` | Per API process |
+| Limiter                        | Setting                            | Scope                                                |
+| ------------------------------ | ---------------------------------- | ---------------------------------------------------- |
+| Embedding token bucket         | `QUEUE_EMBEDDING_RPS`              | Per API process, across that process's queue workers |
+| Retrieval semaphore            | `RETRIEVAL_MAX_CONCURRENCY`        | Per API process                                      |
+| Batch LLM semaphore            | `CHAT_BATCH_LLM_CONCURRENCY`       | Per API process                                      |
+| SQLAlchemy retrieval semaphore | `SQLALCHEMY_RETRIEVAL_CONCURRENCY` | Per API process                                      |
 
 ---
 
@@ -405,25 +415,25 @@ enforces the requirements below at startup.
 
 **Required**
 
-| Requirement | Why |
-| --- | --- |
-| `QUEUE_BACKEND=redis` | Shared job queue and the stale-reconciler Redis lock |
-| `ARTIFACT_STORAGE=s3` | Split API/worker hosts cannot see `QUEUE_SPILL_DIR` |
-| `TENANT_REGISTRY_DISABLED=true` (default when `MULTI_API_INSTANCE=true`) | Tenant document lists are DB-authoritative; the in-memory registry is process-local |
-| Redis lock around `fail_stale_documents_global` | Two replicas starting together must not fail a document another replica has already started |
+| Requirement                                                              | Why                                                                                         |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `QUEUE_BACKEND=redis`                                                    | Shared job queue and the stale-reconciler Redis lock                                        |
+| `ARTIFACT_STORAGE=s3`                                                    | Split API/worker hosts cannot see `QUEUE_SPILL_DIR`                                         |
+| `TENANT_REGISTRY_DISABLED=true` (default when `MULTI_API_INSTANCE=true`) | Tenant document lists are DB-authoritative; the in-memory registry is process-local         |
+| Redis lock around `fail_stale_documents_global`                          | Two replicas starting together must not fail a document another replica has already started |
 
 **Distributed vs process-local**
 
-| Mechanism | Distributed? |
-| --- | --- |
-| HTTP rate limits (`slowapi` + `REDIS_URL`) | Yes |
-| Ingestion queue jobs (Redis/RQ) | Yes |
-| Idempotency keys | Yes |
-| Embedding cache (when enabled) | Yes |
-| Stale-document reconciler lock | Yes (single winner) |
-| Embedding / process token bucket (`QUEUE_EMBEDDING_RPS`) | No — per-instance cap |
-| Retrieval / batch-LLM / SQLAlchemy semaphores | No — per-instance cap |
-| Tenant registry cache | No — disabled by default in multi-instance |
+| Mechanism                                                | Distributed?                               |
+| -------------------------------------------------------- | ------------------------------------------ |
+| HTTP rate limits (`slowapi` + `REDIS_URL`)               | Yes                                        |
+| Ingestion queue jobs (Redis/RQ)                          | Yes                                        |
+| Idempotency keys                                         | Yes                                        |
+| Embedding cache (when enabled)                           | Yes                                        |
+| Stale-document reconciler lock                           | Yes (single winner)                        |
+| Embedding / process token bucket (`QUEUE_EMBEDDING_RPS`) | No — per-instance cap                      |
+| Retrieval / batch-LLM / SQLAlchemy semaphores            | No — per-instance cap                      |
+| Tenant registry cache                                    | No — disabled by default in multi-instance |
 
 Do not use Redis pub/sub to replicate the tenant registry. Kubernetes operators
 and multi-region failover are out of scope.
@@ -469,6 +479,7 @@ The raw key is printed once and never stored. Set it in all API clients as the B
 ## Security Hardening
 
 **Security headers** — applied to every response via `SecurityHeadersMiddleware`:
+
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY`
 - `Referrer-Policy: strict-origin-when-cross-origin`
@@ -479,6 +490,7 @@ The raw key is printed once and never stored. Set it in all API clients as the B
 rejected at startup when `allow_credentials=True`.
 
 **Upload security:**
+
 - Filename sanitized before storage, logging, and queue — strips path
   components, control characters, and caps length
 - PDF validated against `%PDF-` magic bytes
@@ -536,13 +548,13 @@ API healthcheck.
 `metrics.documents_indexed` counts documents for the authenticated tenant only.
 `metrics.document_queue` is an API-instance / shared-worker queue depth metric, not tenant-scoped.
 
-| Component | Check | Cached |
-| --- | --- | --- |
-| API | Always online if responding | No |
-| Database | Live `SELECT 1` + tenant-scoped document count | No |
-| Embeddings | Single-attempt provider probe | Yes (TTL: `HEALTH_CHECK_CACHE_TTL_SECONDS`, default 60s) |
-| LLM | Single-attempt provider probe | Yes (same TTL) |
-| Redis | Ping (when `QUEUE_BACKEND=redis`) | Yes (same TTL) |
+| Component  | Check                                          | Cached                                                   |
+| ---------- | ---------------------------------------------- | -------------------------------------------------------- |
+| API        | Always online if responding                    | No                                                       |
+| Database   | Live `SELECT 1` + tenant-scoped document count | No                                                       |
+| Embeddings | Single-attempt provider probe                  | Yes (TTL: `HEALTH_CHECK_CACHE_TTL_SECONDS`, default 60s) |
+| LLM        | Single-attempt provider probe                  | Yes (same TTL)                                           |
+| Redis      | Ping (when `QUEUE_BACKEND=redis`)              | Yes (same TTL)                                           |
 
 Provider health probes use at most **one upstream attempt** per cache refresh
 (`retry_async` with `max_retries=0`) and short timeouts
@@ -583,6 +595,7 @@ runtime code uses native SQLAlchemy/pgvector queries and ORM transactions — th
 RPCs are not called. Safe to leave installed; do not rely on them for new deployments.
 
 ### Schema
+
 ```sql
 CREATE TABLE documents (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -630,6 +643,7 @@ with ChatVectorClient("http://localhost:8000", api_key="cv_live_...") as client:
 ```
 
 **Features:**
+
 - Upload, status polling, `wait_for_ready`, non-streaming chat, batch chat
 - Session management (`create_session`, `list_sessions`, `delete_session`, `get_session_history`)
 - Document management (`list_documents`, `delete_document`)
@@ -653,25 +667,31 @@ Install: `pip install ./sdk/python` — see [sdk/python/README.md](sdk/python/RE
 ## Design Principles
 
 ### 1. Production Parity
+
 Local development mirrors production database behavior exactly.
 
 ### 2. Environment Isolation
+
 Environment-specific behavior (auth bypass, queue backend, docs exposure)
 is resolved at configuration and middleware layers — business logic never
 branches on deployment mode directly.
 
 ### 3. Abstraction Boundaries
+
 No direct DB calls outside `db/__init__.py`. No direct HTTP calls
 outside service modules.
 
 ### 4. Async-First
+
 All database and external service operations are async.
 
 ### 5. Failure Resilience
+
 Transient failures handled automatically via retry with backoff and
 jitter. Timeouts enforced at every I/O boundary.
 
 ### 6. Security by Default
+
 Input validated at schema layer. Errors sanitized before client
 responses. Security headers on every response.
 
@@ -688,4 +708,6 @@ The current architecture supports these extensions without major refactors:
 - ~~Python SDK parity~~ (done — sessions, streaming, retrieval scopes)
 - **Specialized pipelines** — legal, academic, code document handling
 - **Knowledge graph / GraphRAG overlay (experimental)** — default off (`ENABLE_GRAPH_RETRIEVAL=false`); see [backend/rfcs/graph-retrieval.md](backend/rfcs/graph-retrieval.md)
+- **Packed-context flags on citations** — recommended in [experiment-e-packed-context.md](experiment-e-packed-context.md); not yet on the public API without a follow-up issue
+- **Persisted retrieval-debug snapshots** — recommended storage shape in [experiment-d-persisted-trace.md](experiment-d-persisted-trace.md); not yet persisted without a follow-up issue
 - **Read replicas** — supported by existing DB abstraction layer

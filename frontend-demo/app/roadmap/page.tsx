@@ -40,32 +40,52 @@ const phases: Phase[] = [
   {
     number: "Phase 3",
     title: "Platform Evolution",
-    status: "Mostly Shipped",
-    statusStyles: "bg-blue text-white",
+    status: "Complete",
+    statusStyles: "bg-accent text-accent-foreground",
     description:
-      "Transform ChatVector into a multi-tenant, session-aware document intelligence backend. API-key auth, tenant isolation, Python and TypeScript SDKs, hybrid retrieval, component score metadata, and the expanded frontend demo are shipped. Remaining work focuses on frontend chat SSE wiring, distributed rate-limit storage, and API-key lifecycle automation.",
+      "Multi-tenant, session-aware document intelligence: API-key auth, durable sessions, streaming chat and ingestion SSE in the demo, hybrid retrieval, reranking, both SDKs, and the expanded reference UI.",
     completedItems: [
       "Bearer API-key authentication and strict tenant isolation in production",
-      "Per-tenant rate limiting and DEV_TENANT_ID bootstrap in development",
-      "SQLAlchemy/PostgreSQL via DATABASE_URL (Supabase HTTP client removed)",
       "Durable session-based chat with persisted history and explicit session endpoints",
-      "SSE streaming chat with structured complete events (citations, latency_ms, model)",
-      "Query transformations with session-history context",
-      "Redis ingestion queue as production default",
-      "Hybrid retrieval (full-text + vector, RRF) and baseline reranking",
-      "Session-scoped and tenant-wide retrieval modes",
-      "Anthropic Claude and Voyage AI provider support",
-      "Citation relevance scores, score types, and component score breakdown in inspector",
-      "Python SDK: sessions, streaming, retrieval scopes",
-      "TypeScript SDK: upload, chat, batch, sessions, streaming",
-      "CLI list/revoke API keys alongside create-tenant-key",
-      "Migration ledger for numbered SQL migrations",
-      "Frontend demo: chat, batch compare/synthesize, status, retrieval inspector",
+      "SSE streaming chat and demo wired to /chat/stream",
+      "Hybrid retrieval, baseline reranking, session and tenant retrieval scopes",
+      "Python and TypeScript SDKs with sessions and streaming",
+      "MkDocs developer site with OpenAPI export",
     ],
     remainingItems: [
-      "Frontend demo chat SSE streaming (backend ready; UI uses POST /chat)",
       "Redis-backed distributed rate-limit storage across workers",
-      "API-key lifecycle automation beyond CLI (rotation, expiration)",
+      "Ingestion SSE client in the TypeScript SDK",
+    ],
+  },
+  {
+    number: "Phase 4",
+    title: "Gated Conversation Retrieval",
+    status: "Complete",
+    statusStyles: "bg-accent text-accent-foreground",
+    description:
+      "History resolution runs only when a deterministic gate detects a follow-up. Per-request history overrides and the Brinewick eval-conversations harness support regression testing.",
+  },
+  {
+    number: "Phase 5",
+    title: "Product Quality Validation",
+    status: "Complete",
+    statusStyles: "bg-accent text-accent-foreground",
+    description:
+      "Structured audits (onboarding, realistic RAG, conversational robustness, product-reality journeys) measured the engine and reference UI and produced the gap list for Phase 6.",
+  },
+  {
+    number: "Phase 6",
+    title: "Product Truthfulness",
+    status: "Complete",
+    statusStyles: "bg-accent text-accent-foreground",
+    description:
+      "Aligned homepage, docs, and the reference chat UI with README and backend behavior: active document semantics, add vs replace, honest defaults in the advanced drawer, expanded history-gate cues, soft-error documentation, and Wave 4 experiment decision memos (adopt/reject — not automatic production changes).",
+    completedItems: [
+      "Public copy and Getting Started match make quickstart and supported providers",
+      "Reference UI: active document, make active, scope-true labels, tenant filter exception",
+      "Advanced drawer shows backend defaults; overrides reset on new chat",
+      "Retrieval inspector and eligible-document debug improvements",
+      "Conversational runner under backend/eval/phase6_conv_robust/",
     ],
   },
 ];
@@ -140,7 +160,7 @@ export default function RoadmapPage() {
             Want to see what we&apos;re building right now?
           </p>
           <Link
-            href="https://github.com/orgs/chatvector-ai/projects/1"
+            href="https://github.com/orgs/chatvector-ai/projects/2"
             className="inline-flex items-center gap-2 font-medium text-accent-text transition-colors hover:text-accent-text/80"
           >
             Check the ChatVector-AI Development Board →
