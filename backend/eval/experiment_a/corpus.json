@@ -1,0 +1,47 @@
+{
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "chunking_strategy": "fixed",
+  "documents": [
+    {
+      "logical_key": "product-alpha",
+      "file_name": "product-alpha.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "product"}
+    },
+    {
+      "logical_key": "product-beta",
+      "file_name": "product-beta.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "product"}
+    },
+    {
+      "logical_key": "product-gamma",
+      "file_name": "product-gamma.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "product"}
+    },
+    {
+      "logical_key": "policy-harbor",
+      "file_name": "policy-harbor.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "policy"}
+    },
+    {
+      "logical_key": "policy-keel",
+      "file_name": "policy-keel.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "policy"}
+    },
+    {
+      "logical_key": "service-north",
+      "file_name": "service-north.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "service"}
+    },
+    {
+      "logical_key": "service-south",
+      "file_name": "service-south.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "service"}
+    },
+    {
+      "logical_key": "catalog-glossary",
+      "file_name": "catalog-glossary.txt",
+      "metadata": {"corpus": "phase6-conv-robust", "kind": "glossary"}
+    }
+  ]
+}
