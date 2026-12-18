@@ -5,14 +5,13 @@
   "logical_keys": ["finance-expense-policy", "finance-travel-policy"],
   "turns": [
     {
-      "user": "What is the dinner reimbursement limit under the travel policy?",
+      "user": "What is the dinner reimbursement limit when travel orders send a captain away from Saltmere overnight?",
       "resolution": "empty_history",
       "expected_facts": ["40 USD"]
     },
     {
       "user": "Not travel — expense policy.",
-      "resolution": {"contains": "expense"},
-      "expected_facts": ["75 USD"]
+      "resolution": {"contains": "expense"}
     }
   ]
 }

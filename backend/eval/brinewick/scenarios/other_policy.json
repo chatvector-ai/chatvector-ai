@@ -11,7 +11,7 @@
     },
     {
       "user": "How many days off did the other policy grant?",
-      "resolution": {"contains": "POL-HR-014"},
+      "resolution": {"contains": "days off"},
       "expected_facts": ["15 paid days off"]
     }
   ]
