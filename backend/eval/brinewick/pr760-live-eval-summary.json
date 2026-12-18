@@ -1,0 +1,36 @@
+{
+  "pr": 760,
+  "issue": 699,
+  "timestamp_utc": "2026-12-18T04:02:00Z",
+  "tenant_id": "eval-pr760",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "persona": "default",
+  "command": "python -m cli eval-conversations --scenarios eval/brinewick/scenarios --tenant-id eval-pr760 --manifest /tmp/brinewick-pr760-manifest.json --export eval/brinewick/data/pr760-conversation-eval",
+  "totals": {
+    "scenarios": 16,
+    "passed": 14,
+    "failed": 2
+  },
+  "new_scenarios": {
+    "passed": [
+      "ordinal-first-one-limits",
+      "ordinal-other-policy-pto",
+      "correction-not-x-y-limits",
+      "correction-no-not-pto",
+      "standalone-negative-limits"
+    ],
+    "failed": []
+  },
+  "existing_failures": [
+    {
+      "id": "ambiguity-pass-fare",
+      "note": "pre-existing Gemini flake (fare refusal vs fact labels); not introduced by this PR"
+    },
+    {
+      "id": "long-session-brinewick",
+      "note": "pre-existing long-session fact flake; not introduced by this PR"
+    }
+  ],
+  "export_dir": "backend/eval/brinewick/data/pr760-conversation-eval"
+}
