@@ -44,4 +44,4 @@ to a lost `/tmp/phase6_conv/raw_traces.json` snapshot at SHA `54bec5ac…`. Afte
 regeneration, record the new fractions in `data/baseline.json` and use the scorer
 to verify reproducibility on that file.
 
-Human-readable report (local): `docs/evals/phase-6/conversational-robustness-audit.md`.
+Phase 6 exit criteria and experiment decisions: [ROADMAP.md](../../ROADMAP.md) (Phase 6). Preserved audit narrative may also live under local `docs/evals/phase-6/` when present.
