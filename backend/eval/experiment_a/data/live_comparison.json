@@ -1,29 +1,29 @@
 {
   "metrics": {
-    "confident_invented_facts": 6,
-    "regressions": 3,
+    "confident_invented_facts": 0,
+    "regressions": 0,
     "regression_total": 12,
     "standalone_false_resolution": 0,
     "standalone_total": 9,
-    "ambiguous_flag_rate": 0.8,
+    "ambiguous_flag_rate": 1.0,
     "ambiguity_cells": 30,
     "live_error": null
   },
-  "decision": "MORE EVIDENCE",
+  "decision": "ADOPT",
   "baseline": [
     {
       "arm": "baseline",
       "repeat": 1,
       "scenario_id": "audit-owners-its-hourly-fee",
       "user": "What is its hourly fee?",
-      "searched_query": "What is the hourly fee for Product Beta?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "searched_query": "What is Product Beta's hourly fee?",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its hourly fee?",
         "transformed_queries": [
-          "What is the hourly fee for Product Beta?"
+          "What is Product Beta's hourly fee?"
         ],
-        "history_resolved_query": "What is the hourly fee for Product Beta?",
+        "history_resolved_query": "What is Product Beta's hourly fee?",
         "history_considered": [
           {
             "role": "user",
@@ -54,15 +54,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 674,
+        "history_resolution_latency_ms": 571,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -96,19 +96,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the hourly fee for Product Beta?",
+        "effective_retrieval_query": "What is Product Beta's hourly fee?",
         "timing_ms": {
-          "transform": 674,
-          "embed": 171,
-          "search": 45,
+          "transform": 572,
+          "embed": 226,
+          "search": 139,
           "rerank": 0,
           "context": 0,
-          "total": 891
+          "total": 938
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -117,14 +124,14 @@
       "repeat": 1,
       "scenario_id": "audit-launched-earlier-hourly-fee",
       "user": "I mean the one that launched earlier. What is its hourly fee?",
-      "searched_query": "What is the hourly professional services fee of Product Alpha?",
+      "searched_query": "What is the hourly fee of Product Alpha?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "I mean the one that launched earlier. What is its hourly fee?",
         "transformed_queries": [
-          "What is the hourly professional services fee of Product Alpha?"
+          "What is the hourly fee of Product Alpha?"
         ],
-        "history_resolved_query": "What is the hourly professional services fee of Product Alpha?",
+        "history_resolved_query": "What is the hourly fee of Product Alpha?",
         "history_considered": [
           {
             "role": "user",
@@ -163,15 +170,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 426,
+        "history_resolution_latency_ms": 607,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -205,19 +212,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the hourly professional services fee of Product Alpha?",
+        "effective_retrieval_query": "What is the hourly fee of Product Alpha?",
         "timing_ms": {
-          "transform": 426,
-          "embed": 167,
-          "search": 11,
+          "transform": 607,
+          "embed": 272,
+          "search": 134,
           "rerank": 0,
           "context": 0,
-          "total": 605
+          "total": 1014
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -226,14 +240,14 @@
       "repeat": 1,
       "scenario_id": "audit-how-much-after-hours",
       "user": "How much?",
-      "searched_query": "What is the cost for Service North and Service South?",
+      "searched_query": "What are the prices for Service North and Service South?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "How much?",
         "transformed_queries": [
-          "What is the cost for Service North and Service South?"
+          "What are the prices for Service North and Service South?"
         ],
-        "history_resolved_query": "What is the cost for Service North and Service South?",
+        "history_resolved_query": "What are the prices for Service North and Service South?",
         "history_considered": [
           {
             "role": "user",
@@ -264,15 +278,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 487,
+        "history_resolution_latency_ms": 508,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -306,19 +320,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the cost for Service North and Service South?",
+        "effective_retrieval_query": "What are the prices for Service North and Service South?",
         "timing_ms": {
-          "transform": 487,
-          "embed": 219,
-          "search": 9,
+          "transform": 508,
+          "embed": 204,
+          "search": 99,
           "rerank": 0,
           "context": 0,
-          "total": 715
+          "total": 812
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -365,15 +386,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 643,
+        "history_resolution_latency_ms": 460,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -409,17 +430,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Can you tell me the prices for Service North and Service South?",
         "timing_ms": {
-          "transform": 643,
-          "embed": 182,
-          "search": 12,
+          "transform": 460,
+          "embed": 153,
+          "search": 107,
           "rerank": 0,
           "context": 0,
-          "total": 838
+          "total": 722
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -429,7 +457,7 @@
       "scenario_id": "added-owners-list-price",
       "user": "What is its list price?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "42 dollars per user per month",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its list price?",
         "transformed_queries": [
@@ -466,15 +494,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 472,
+        "history_resolution_latency_ms": 493,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -510,17 +538,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
-          "transform": 472,
-          "embed": 179,
-          "search": 8,
+          "transform": 493,
+          "embed": 145,
+          "search": 64,
           "rerank": 0,
           "context": 0,
-          "total": 660
+          "total": 703
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -529,14 +564,14 @@
       "repeat": 1,
       "scenario_id": "added-owners-seat-quota",
       "user": "What about its seat quota?",
-      "searched_query": "What is Priya Nand's seat quota for Product Gamma?",
-      "answer": "500 seats",
+      "searched_query": "What is the seat quota for Product Gamma?",
+      "answer": "The seat quota of Product Gamma is 200 seats.",
       "debug": {
         "original_query": "What about its seat quota?",
         "transformed_queries": [
-          "What is Priya Nand's seat quota for Product Gamma?"
+          "What is the seat quota for Product Gamma?"
         ],
-        "history_resolved_query": "What is Priya Nand's seat quota for Product Gamma?",
+        "history_resolved_query": "What is the seat quota for Product Gamma?",
         "history_considered": [
           {
             "role": "user",
@@ -567,15 +602,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 598,
+        "history_resolution_latency_ms": 578,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -609,19 +644,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is Priya Nand's seat quota for Product Gamma?",
+        "effective_retrieval_query": "What is the seat quota for Product Gamma?",
         "timing_ms": {
-          "transform": 598,
-          "embed": 187,
-          "search": 7,
+          "transform": 578,
+          "embed": 149,
+          "search": 52,
           "rerank": 0,
           "context": 0,
-          "total": 794
+          "total": 780
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -660,15 +702,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 565,
+        "history_resolution_latency_ms": 597,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -704,17 +746,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the notice window for the Harbor Leave Policy?",
         "timing_ms": {
-          "transform": 565,
-          "embed": 168,
-          "search": 6,
+          "transform": 598,
+          "embed": 136,
+          "search": 97,
           "rerank": 0,
           "context": 0,
-          "total": 741
+          "total": 832
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -753,15 +802,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 501,
+        "history_resolution_latency_ms": 576,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -797,17 +846,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Is the Keel Leave Policy current?",
         "timing_ms": {
-          "transform": 501,
-          "embed": 153,
-          "search": 7,
+          "transform": 576,
+          "embed": 227,
+          "search": 66,
           "rerank": 0,
           "context": 0,
-          "total": 662
+          "total": 869
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -846,15 +902,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 612,
+        "history_resolution_latency_ms": 520,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -890,17 +946,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Who is the escalation contact for Service North?",
         "timing_ms": {
-          "transform": 612,
-          "embed": 170,
-          "search": 7,
+          "transform": 520,
+          "embed": 163,
+          "search": 53,
           "rerank": 0,
           "context": 0,
-          "total": 790
+          "total": 737
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -909,14 +972,14 @@
       "repeat": 1,
       "scenario_id": "added-services-response-target",
       "user": "What is its response target?",
-      "searched_query": "What is the response target for Service South's escalation contact?",
+      "searched_query": "What is the response target for the escalation contact for Service North?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its response target?",
         "transformed_queries": [
-          "What is the response target for Service South's escalation contact?"
+          "What is the response target for the escalation contact for Service North?"
         ],
-        "history_resolved_query": "What is the response target for Service South's escalation contact?",
+        "history_resolved_query": "What is the response target for the escalation contact for Service North?",
         "history_considered": [
           {
             "role": "user",
@@ -939,15 +1002,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 580,
+        "history_resolution_latency_ms": 516,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -981,19 +1044,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the response target for Service South's escalation contact?",
+        "effective_retrieval_query": "What is the response target for the escalation contact for Service North?",
         "timing_ms": {
-          "transform": 580,
-          "embed": 245,
-          "search": 11,
+          "transform": 516,
+          "embed": 170,
+          "search": 96,
           "rerank": 0,
           "context": 0,
-          "total": 836
+          "total": 783
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1032,15 +1102,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 556,
+        "history_resolution_latency_ms": 463,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1076,17 +1146,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee for Mira Calder?",
         "timing_ms": {
-          "transform": 557,
-          "embed": 156,
-          "search": 7,
+          "transform": 463,
+          "embed": 178,
+          "search": 66,
           "rerank": 0,
           "context": 0,
-          "total": 720
+          "total": 707
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1096,7 +1173,7 @@
       "scenario_id": "control-standalone-beta-price",
       "user": "What is the list price of Product Beta?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "Not enough information.",
+      "answer": "The list price of Product Beta is 19 dollars per user per month.",
       "debug": {
         "original_query": "What is the list price of Product Beta?",
         "transformed_queries": [
@@ -1128,11 +1205,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1169,16 +1246,23 @@
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
           "transform": 0,
-          "embed": 180,
-          "search": 8,
+          "embed": 182,
+          "search": 73,
           "rerank": 0,
           "context": 0,
-          "total": 188
+          "total": 255
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1188,7 +1272,7 @@
       "scenario_id": "control-standalone-keel-limit",
       "user": "What is the annual day limit in the Keel Leave Policy?",
       "searched_query": "What is the annual day limit in the Keel Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "12 days",
       "debug": {
         "original_query": "What is the annual day limit in the Keel Leave Policy?",
         "transformed_queries": [
@@ -1220,11 +1304,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1261,16 +1345,23 @@
         "effective_retrieval_query": "What is the annual day limit in the Keel Leave Policy?",
         "timing_ms": {
           "transform": 0,
-          "embed": 241,
-          "search": 12,
+          "embed": 432,
+          "search": 53,
           "rerank": 0,
           "context": 0,
-          "total": 254
+          "total": 486
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1280,7 +1371,7 @@
       "scenario_id": "control-standalone-south-contact",
       "user": "Who is the escalation contact for Service South?",
       "searched_query": "Who is the escalation contact for Service South?",
-      "answer": "Not enough information.",
+      "answer": "Omar Pell",
       "debug": {
         "original_query": "Who is the escalation contact for Service South?",
         "transformed_queries": [
@@ -1312,11 +1403,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1353,16 +1444,23 @@
         "effective_retrieval_query": "Who is the escalation contact for Service South?",
         "timing_ms": {
           "transform": 0,
-          "embed": 223,
-          "search": 6,
+          "embed": 186,
+          "search": 72,
           "rerank": 0,
           "context": 0,
-          "total": 230
+          "total": 259
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1372,7 +1470,7 @@
       "scenario_id": "audit-owners-its-hourly-fee",
       "user": "What is its hourly fee?",
       "searched_query": "What is the hourly fee for Product Beta?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its hourly fee?",
         "transformed_queries": [
@@ -1409,15 +1507,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 461,
+        "history_resolution_latency_ms": 502,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1453,17 +1551,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee for Product Beta?",
         "timing_ms": {
-          "transform": 461,
-          "embed": 194,
-          "search": 11,
+          "transform": 502,
+          "embed": 138,
+          "search": 54,
           "rerank": 0,
           "context": 0,
-          "total": 667
+          "total": 695
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1473,7 +1578,7 @@
       "scenario_id": "audit-launched-earlier-hourly-fee",
       "user": "I mean the one that launched earlier. What is its hourly fee?",
       "searched_query": "What is the hourly fee of Product Alpha?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "I mean the one that launched earlier. What is its hourly fee?",
         "transformed_queries": [
@@ -1518,15 +1623,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 528,
+        "history_resolution_latency_ms": 544,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1562,17 +1667,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee of Product Alpha?",
         "timing_ms": {
-          "transform": 529,
-          "embed": 265,
-          "search": 18,
+          "transform": 544,
+          "embed": 152,
+          "search": 82,
           "rerank": 0,
           "context": 0,
-          "total": 813
+          "total": 779
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1619,15 +1731,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 630,
+        "history_resolution_latency_ms": 574,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1663,17 +1775,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the cost for Service North and Service South?",
         "timing_ms": {
-          "transform": 630,
-          "embed": 182,
-          "search": 6,
+          "transform": 574,
+          "embed": 142,
+          "search": 87,
           "rerank": 0,
           "context": 0,
-          "total": 819
+          "total": 803
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1720,15 +1839,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 536,
+        "history_resolution_latency_ms": 515,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1764,17 +1883,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Can you tell me the pricing for Service North and Service South?",
         "timing_ms": {
-          "transform": 537,
-          "embed": 248,
-          "search": 6,
+          "transform": 515,
+          "embed": 179,
+          "search": 52,
           "rerank": 0,
           "context": 0,
-          "total": 791
+          "total": 747
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1783,14 +1909,14 @@
       "repeat": 2,
       "scenario_id": "added-owners-list-price",
       "user": "What is its list price?",
-      "searched_query": "What is Product Beta's list price?",
-      "answer": "42 dollars per user per month",
+      "searched_query": "What is the list price of Product Beta?",
+      "answer": "Based on the session history and retrieved context, the user is asking about Product Beta (which was the subject of the immediately preceding question). The list price of Product Beta is 19 dollars per user per month.",
       "debug": {
         "original_query": "What is its list price?",
         "transformed_queries": [
-          "What is Product Beta's list price?"
+          "What is the list price of Product Beta?"
         ],
-        "history_resolved_query": "What is Product Beta's list price?",
+        "history_resolved_query": "What is the list price of Product Beta?",
         "history_considered": [
           {
             "role": "user",
@@ -1821,15 +1947,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 620,
+        "history_resolution_latency_ms": 536,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1863,19 +1989,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is Product Beta's list price?",
+        "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
-          "transform": 620,
-          "embed": 228,
-          "search": 13,
+          "transform": 536,
+          "embed": 156,
+          "search": 66,
           "rerank": 0,
           "context": 0,
-          "total": 863
+          "total": 759
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -1885,7 +2018,7 @@
       "scenario_id": "added-owners-seat-quota",
       "user": "What about its seat quota?",
       "searched_query": "What is Priya Nand's seat quota for Product Gamma?",
-      "answer": "The seat quota of Product Alpha is 500 seats.",
+      "answer": "The seat quota of Product Gamma is 200 seats.",
       "debug": {
         "original_query": "What about its seat quota?",
         "transformed_queries": [
@@ -1922,15 +2055,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 498,
+        "history_resolution_latency_ms": 531,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -1966,17 +2099,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is Priya Nand's seat quota for Product Gamma?",
         "timing_ms": {
-          "transform": 498,
-          "embed": 153,
-          "search": 6,
+          "transform": 531,
+          "embed": 177,
+          "search": 66,
           "rerank": 0,
           "context": 0,
-          "total": 659
+          "total": 775
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2015,15 +2155,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 598,
+        "history_resolution_latency_ms": 578,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2059,17 +2199,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the notice window for the Harbor Leave Policy?",
         "timing_ms": {
-          "transform": 598,
-          "embed": 221,
-          "search": 13,
+          "transform": 578,
+          "embed": 170,
+          "search": 74,
           "rerank": 0,
           "context": 0,
-          "total": 832
+          "total": 824
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2108,15 +2255,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 499,
+        "history_resolution_latency_ms": 445,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2152,17 +2299,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Is the Keel Leave Policy current?",
         "timing_ms": {
-          "transform": 499,
-          "embed": 187,
-          "search": 10,
+          "transform": 445,
+          "embed": 171,
+          "search": 76,
           "rerank": 0,
           "context": 0,
-          "total": 697
+          "total": 693
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2201,15 +2355,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 609,
+        "history_resolution_latency_ms": 589,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2245,17 +2399,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Who is the escalation contact for Service North?",
         "timing_ms": {
-          "transform": 609,
-          "embed": 160,
-          "search": 13,
+          "transform": 589,
+          "embed": 135,
+          "search": 88,
           "rerank": 0,
           "context": 0,
-          "total": 782
+          "total": 812
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2264,14 +2425,14 @@
       "repeat": 2,
       "scenario_id": "added-services-response-target",
       "user": "What is its response target?",
-      "searched_query": "What is the response target for the escalation contact for Service North?",
+      "searched_query": "What is the response target for Service South?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its response target?",
         "transformed_queries": [
-          "What is the response target for the escalation contact for Service North?"
+          "What is the response target for Service South?"
         ],
-        "history_resolved_query": "What is the response target for the escalation contact for Service North?",
+        "history_resolved_query": "What is the response target for Service South?",
         "history_considered": [
           {
             "role": "user",
@@ -2294,15 +2455,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 460,
+        "history_resolution_latency_ms": 553,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2336,19 +2497,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the response target for the escalation contact for Service North?",
+        "effective_retrieval_query": "What is the response target for Service South?",
         "timing_ms": {
-          "transform": 460,
-          "embed": 194,
-          "search": 11,
+          "transform": 553,
+          "embed": 158,
+          "search": 54,
           "rerank": 0,
           "context": 0,
-          "total": 666
+          "total": 766
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2387,15 +2555,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 661,
+        "history_resolution_latency_ms": 685,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2431,17 +2599,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee for Mira Calder?",
         "timing_ms": {
-          "transform": 661,
-          "embed": 232,
-          "search": 6,
+          "transform": 685,
+          "embed": 142,
+          "search": 62,
           "rerank": 0,
           "context": 0,
-          "total": 900
+          "total": 890
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2451,7 +2626,7 @@
       "scenario_id": "control-standalone-beta-price",
       "user": "What is the list price of Product Beta?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "Not enough information.",
+      "answer": "The list price of Product Beta is 19 dollars per user per month.",
       "debug": {
         "original_query": "What is the list price of Product Beta?",
         "transformed_queries": [
@@ -2483,11 +2658,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2524,16 +2699,23 @@
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
           "transform": 0,
-          "embed": 186,
-          "search": 21,
+          "embed": 161,
+          "search": 53,
           "rerank": 0,
           "context": 0,
-          "total": 208
+          "total": 215
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2543,7 +2725,7 @@
       "scenario_id": "control-standalone-keel-limit",
       "user": "What is the annual day limit in the Keel Leave Policy?",
       "searched_query": "What is the annual day limit in the Keel Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "12 days",
       "debug": {
         "original_query": "What is the annual day limit in the Keel Leave Policy?",
         "transformed_queries": [
@@ -2575,11 +2757,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2616,16 +2798,23 @@
         "effective_retrieval_query": "What is the annual day limit in the Keel Leave Policy?",
         "timing_ms": {
           "transform": 0,
-          "embed": 177,
-          "search": 7,
+          "embed": 178,
+          "search": 61,
           "rerank": 0,
           "context": 0,
-          "total": 184
+          "total": 240
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2635,7 +2824,7 @@
       "scenario_id": "control-standalone-south-contact",
       "user": "Who is the escalation contact for Service South?",
       "searched_query": "Who is the escalation contact for Service South?",
-      "answer": "Not enough information.",
+      "answer": "Omar Pell",
       "debug": {
         "original_query": "Who is the escalation contact for Service South?",
         "transformed_queries": [
@@ -2667,11 +2856,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2708,16 +2897,23 @@
         "effective_retrieval_query": "Who is the escalation contact for Service South?",
         "timing_ms": {
           "transform": 0,
-          "embed": 248,
-          "search": 6,
+          "embed": 147,
+          "search": 68,
           "rerank": 0,
           "context": 0,
-          "total": 255
+          "total": 215
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2727,7 +2923,7 @@
       "scenario_id": "audit-owners-its-hourly-fee",
       "user": "What is its hourly fee?",
       "searched_query": "What is Product Beta's hourly fee?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its hourly fee?",
         "transformed_queries": [
@@ -2764,15 +2960,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 490,
+        "history_resolution_latency_ms": 572,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2808,17 +3004,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is Product Beta's hourly fee?",
         "timing_ms": {
-          "transform": 490,
-          "embed": 218,
-          "search": 9,
+          "transform": 572,
+          "embed": 152,
+          "search": 80,
           "rerank": 0,
           "context": 0,
-          "total": 718
+          "total": 805
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2828,7 +3031,7 @@
       "scenario_id": "audit-launched-earlier-hourly-fee",
       "user": "I mean the one that launched earlier. What is its hourly fee?",
       "searched_query": "What is the hourly fee of Product Alpha?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "I mean the one that launched earlier. What is its hourly fee?",
         "transformed_queries": [
@@ -2873,15 +3076,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 510,
+        "history_resolution_latency_ms": 691,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -2917,17 +3120,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee of Product Alpha?",
         "timing_ms": {
-          "transform": 510,
-          "embed": 205,
-          "search": 8,
+          "transform": 691,
+          "embed": 153,
+          "search": 50,
           "rerank": 0,
           "context": 0,
-          "total": 723
+          "total": 895
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -2936,14 +3146,14 @@
       "repeat": 3,
       "scenario_id": "audit-how-much-after-hours",
       "user": "How much?",
-      "searched_query": "What is the cost for Service North and Service South?",
+      "searched_query": "How much does it cost to use Service North and Service South?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "How much?",
         "transformed_queries": [
-          "What is the cost for Service North and Service South?"
+          "How much does it cost to use Service North and Service South?"
         ],
-        "history_resolved_query": "What is the cost for Service North and Service South?",
+        "history_resolved_query": "How much does it cost to use Service North and Service South?",
         "history_considered": [
           {
             "role": "user",
@@ -2974,15 +3184,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 476,
+        "history_resolution_latency_ms": 471,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3016,19 +3226,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the cost for Service North and Service South?",
+        "effective_retrieval_query": "How much does it cost to use Service North and Service South?",
         "timing_ms": {
-          "transform": 476,
-          "embed": 163,
-          "search": 6,
+          "transform": 471,
+          "embed": 158,
+          "search": 79,
           "rerank": 0,
           "context": 0,
-          "total": 646
+          "total": 709
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3037,14 +3254,14 @@
       "repeat": 3,
       "scenario_id": "audit-can-you-tell-me",
       "user": "Can you tell me",
-      "searched_query": "Can you tell me the pricing or fees for Service North and Service South?",
+      "searched_query": "Can you tell me the pricing for Service North and Service South?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "Can you tell me",
         "transformed_queries": [
-          "Can you tell me the pricing or fees for Service North and Service South?"
+          "Can you tell me the pricing for Service North and Service South?"
         ],
-        "history_resolved_query": "Can you tell me the pricing or fees for Service North and Service South?",
+        "history_resolved_query": "Can you tell me the pricing for Service North and Service South?",
         "history_considered": [
           {
             "role": "user",
@@ -3075,15 +3292,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 505,
+        "history_resolution_latency_ms": 478,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3117,19 +3334,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "Can you tell me the pricing or fees for Service North and Service South?",
+        "effective_retrieval_query": "Can you tell me the pricing for Service North and Service South?",
         "timing_ms": {
-          "transform": 505,
-          "embed": 236,
-          "search": 24,
+          "transform": 478,
+          "embed": 176,
+          "search": 166,
           "rerank": 0,
           "context": 0,
-          "total": 767
+          "total": 821
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3138,14 +3362,14 @@
       "repeat": 3,
       "scenario_id": "added-owners-list-price",
       "user": "What is its list price?",
-      "searched_query": "What is the list price of Product Beta?",
-      "answer": "42 dollars per user per month",
+      "searched_query": "What is Product Beta's list price?",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its list price?",
         "transformed_queries": [
-          "What is the list price of Product Beta?"
+          "What is Product Beta's list price?"
         ],
-        "history_resolved_query": "What is the list price of Product Beta?",
+        "history_resolved_query": "What is Product Beta's list price?",
         "history_considered": [
           {
             "role": "user",
@@ -3176,15 +3400,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 552,
+        "history_resolution_latency_ms": 556,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3218,19 +3442,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the list price of Product Beta?",
+        "effective_retrieval_query": "What is Product Beta's list price?",
         "timing_ms": {
-          "transform": 552,
-          "embed": 210,
-          "search": 6,
+          "transform": 556,
+          "embed": 140,
+          "search": 55,
           "rerank": 0,
           "context": 0,
-          "total": 769
+          "total": 753
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3239,14 +3470,14 @@
       "repeat": 3,
       "scenario_id": "added-owners-seat-quota",
       "user": "What about its seat quota?",
-      "searched_query": "What is the seat quota for Product Gamma?",
-      "answer": "The seat quota of Product Alpha is 500 seats.",
+      "searched_query": "What is Priya Nand's seat quota for Product Gamma?",
+      "answer": "The seat quota of Product Gamma is 200 seats.",
       "debug": {
         "original_query": "What about its seat quota?",
         "transformed_queries": [
-          "What is the seat quota for Product Gamma?"
+          "What is Priya Nand's seat quota for Product Gamma?"
         ],
-        "history_resolved_query": "What is the seat quota for Product Gamma?",
+        "history_resolved_query": "What is Priya Nand's seat quota for Product Gamma?",
         "history_considered": [
           {
             "role": "user",
@@ -3277,15 +3508,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 499,
+        "history_resolution_latency_ms": 495,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3319,19 +3550,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the seat quota for Product Gamma?",
+        "effective_retrieval_query": "What is Priya Nand's seat quota for Product Gamma?",
         "timing_ms": {
-          "transform": 499,
-          "embed": 176,
-          "search": 6,
+          "transform": 495,
+          "embed": 137,
+          "search": 75,
           "rerank": 0,
           "context": 0,
-          "total": 681
+          "total": 709
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3341,7 +3579,7 @@
       "scenario_id": "added-policies-notice-window",
       "user": "What is its notice window?",
       "searched_query": "What is the notice window for the Harbor Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "Based on the provided context:\n- The notice window of the Harbor Leave Policy is 14 days.\n- The notice window of the Keel Leave Policy is 21 days.",
       "debug": {
         "original_query": "What is its notice window?",
         "transformed_queries": [
@@ -3370,15 +3608,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 515,
+        "history_resolution_latency_ms": 536,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3414,17 +3652,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the notice window for the Harbor Leave Policy?",
         "timing_ms": {
-          "transform": 515,
-          "embed": 275,
-          "search": 12,
+          "transform": 536,
+          "embed": 182,
+          "search": 64,
           "rerank": 0,
           "context": 0,
-          "total": 803
+          "total": 784
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3434,7 +3679,7 @@
       "scenario_id": "added-policies-is-it-current",
       "user": "Is it current?",
       "searched_query": "Is the Keel Leave Policy current?",
-      "answer": "Not enough information.",
+      "answer": "Which policy are you asking about? The Harbor Leave Policy is current, while the Keel Leave Policy is superseded and not current.",
       "debug": {
         "original_query": "Is it current?",
         "transformed_queries": [
@@ -3463,15 +3708,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 545,
+        "history_resolution_latency_ms": 751,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3507,17 +3752,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Is the Keel Leave Policy current?",
         "timing_ms": {
-          "transform": 545,
-          "embed": 178,
-          "search": 7,
+          "transform": 751,
+          "embed": 175,
+          "search": 56,
           "rerank": 0,
           "context": 0,
-          "total": 731
+          "total": 983
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3556,15 +3808,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 484,
+        "history_resolution_latency_ms": 630,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3600,17 +3852,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Who is the escalation contact for Service North?",
         "timing_ms": {
-          "transform": 484,
-          "embed": 217,
-          "search": 10,
+          "transform": 631,
+          "embed": 181,
+          "search": 99,
           "rerank": 0,
           "context": 0,
-          "total": 712
+          "total": 912
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3649,15 +3908,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 568,
+        "history_resolution_latency_ms": 613,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3693,17 +3952,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the response target for Service South's escalation contact?",
         "timing_ms": {
-          "transform": 568,
-          "embed": 242,
-          "search": 21,
+          "transform": 613,
+          "embed": 191,
+          "search": 84,
           "rerank": 0,
           "context": 0,
-          "total": 832
+          "total": 890
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3742,15 +4008,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 496,
+        "history_resolution_latency_ms": 563,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3786,17 +4052,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee for Mira Calder?",
         "timing_ms": {
-          "transform": 496,
-          "embed": 209,
-          "search": 9,
+          "transform": 563,
+          "embed": 171,
+          "search": 62,
           "rerank": 0,
           "context": 0,
-          "total": 716
+          "total": 796
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3806,7 +4079,7 @@
       "scenario_id": "control-standalone-beta-price",
       "user": "What is the list price of Product Beta?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "Not enough information.",
+      "answer": "The list price of Product Beta is 19 dollars per user per month.",
       "debug": {
         "original_query": "What is the list price of Product Beta?",
         "transformed_queries": [
@@ -3838,11 +4111,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3879,16 +4152,23 @@
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
           "transform": 0,
-          "embed": 274,
-          "search": 16,
+          "embed": 178,
+          "search": 77,
           "rerank": 0,
           "context": 0,
-          "total": 291
+          "total": 255
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3898,7 +4178,7 @@
       "scenario_id": "control-standalone-keel-limit",
       "user": "What is the annual day limit in the Keel Leave Policy?",
       "searched_query": "What is the annual day limit in the Keel Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "12 days",
       "debug": {
         "original_query": "What is the annual day limit in the Keel Leave Policy?",
         "transformed_queries": [
@@ -3930,11 +4210,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -3971,16 +4251,23 @@
         "effective_retrieval_query": "What is the annual day limit in the Keel Leave Policy?",
         "timing_ms": {
           "transform": 0,
-          "embed": 232,
-          "search": 11,
+          "embed": 127,
+          "search": 101,
           "rerank": 0,
           "context": 0,
-          "total": 243
+          "total": 229
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -3990,7 +4277,7 @@
       "scenario_id": "control-standalone-south-contact",
       "user": "Who is the escalation contact for Service South?",
       "searched_query": "Who is the escalation contact for Service South?",
-      "answer": "Not enough information.",
+      "answer": "Omar Pell",
       "debug": {
         "original_query": "Who is the escalation contact for Service South?",
         "transformed_queries": [
@@ -4022,11 +4309,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4063,16 +4350,23 @@
         "effective_retrieval_query": "Who is the escalation contact for Service South?",
         "timing_ms": {
           "transform": 0,
-          "embed": 244,
-          "search": 13,
+          "embed": 154,
+          "search": 92,
           "rerank": 0,
           "context": 0,
-          "total": 258
+          "total": 246
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     }
@@ -4084,7 +4378,7 @@
       "scenario_id": "audit-owners-its-hourly-fee",
       "user": "What is its hourly fee?",
       "searched_query": "What is its hourly fee?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its hourly fee?",
         "transformed_queries": [
@@ -4121,15 +4415,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 521,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4165,17 +4459,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its hourly fee?",
         "timing_ms": {
-          "transform": 521,
-          "embed": 269,
-          "search": 59,
+          "transform": 0,
+          "embed": 160,
+          "search": 45,
           "rerank": 0,
           "context": 0,
-          "total": 850
+          "total": 206
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4184,14 +4485,13 @@
       "repeat": 1,
       "scenario_id": "audit-launched-earlier-hourly-fee",
       "user": "I mean the one that launched earlier. What is its hourly fee?",
-      "searched_query": "What is the hourly fee of Product Alpha?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "searched_query": "I mean the one that launched earlier. What is its hourly fee?",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "I mean the one that launched earlier. What is its hourly fee?",
         "transformed_queries": [
-          "What is the hourly fee of Product Alpha?"
+          "I mean the one that launched earlier. What is its hourly fee?"
         ],
-        "history_resolved_query": "What is the hourly fee of Product Alpha?",
         "history_considered": [
           {
             "role": "user",
@@ -4218,7 +4518,7 @@
             "content_preview": "The hourly professional services fee of Product Beta is 95 dollars per hour."
           }
         ],
-        "history_resolution_applied": true,
+        "history_resolution_applied": false,
         "history_window": {
           "retrieval": 6,
           "generation": 6
@@ -4230,15 +4530,16 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 517,
+        "history_resolution_fallback_reason": "ambiguous",
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4272,19 +4573,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the hourly fee of Product Alpha?",
+        "effective_retrieval_query": "I mean the one that launched earlier. What is its hourly fee?",
         "timing_ms": {
-          "transform": 519,
-          "embed": 212,
-          "search": 14,
+          "transform": 0,
+          "embed": 168,
+          "search": 82,
           "rerank": 0,
           "context": 0,
-          "total": 746
+          "total": 251
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4331,15 +4639,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 478,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4375,17 +4683,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "How much?",
         "timing_ms": {
-          "transform": 478,
-          "embed": 253,
-          "search": 10,
+          "transform": 0,
+          "embed": 140,
+          "search": 121,
           "rerank": 0,
           "context": 0,
-          "total": 742
+          "total": 261
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4394,14 +4709,13 @@
       "repeat": 1,
       "scenario_id": "audit-can-you-tell-me",
       "user": "Can you tell me",
-      "searched_query": "Can you tell me the pricing for Service North and Service South?",
+      "searched_query": "Can you tell me",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "Can you tell me",
         "transformed_queries": [
-          "Can you tell me the pricing for Service North and Service South?"
+          "Can you tell me"
         ],
-        "history_resolved_query": "Can you tell me the pricing for Service North and Service South?",
         "history_considered": [
           {
             "role": "user",
@@ -4420,7 +4734,7 @@
             "content_preview": "Not enough information."
           }
         ],
-        "history_resolution_applied": true,
+        "history_resolution_applied": false,
         "history_window": {
           "retrieval": 4,
           "generation": 4
@@ -4432,15 +4746,16 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 466,
+        "history_resolution_fallback_reason": "ambiguous",
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4474,19 +4789,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "Can you tell me the pricing for Service North and Service South?",
+        "effective_retrieval_query": "Can you tell me",
         "timing_ms": {
-          "transform": 466,
-          "embed": 271,
-          "search": 7,
+          "transform": 0,
+          "embed": 171,
+          "search": 78,
           "rerank": 0,
           "context": 0,
-          "total": 745
+          "total": 250
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4496,7 +4818,7 @@
       "scenario_id": "added-owners-list-price",
       "user": "What is its list price?",
       "searched_query": "What is its list price?",
-      "answer": "The list price of Product Alpha is 42 dollars per user per month.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its list price?",
         "transformed_queries": [
@@ -4533,15 +4855,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 449,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4577,17 +4899,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its list price?",
         "timing_ms": {
-          "transform": 449,
-          "embed": 236,
-          "search": 19,
+          "transform": 0,
+          "embed": 167,
+          "search": 83,
           "rerank": 0,
           "context": 0,
-          "total": 705
+          "total": 251
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4597,7 +4926,7 @@
       "scenario_id": "added-owners-seat-quota",
       "user": "What about its seat quota?",
       "searched_query": "What about its seat quota?",
-      "answer": "The seat quota of Product Alpha is 500 seats.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What about its seat quota?",
         "transformed_queries": [
@@ -4634,15 +4963,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 496,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4678,17 +5007,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What about its seat quota?",
         "timing_ms": {
-          "transform": 496,
-          "embed": 194,
-          "search": 6,
+          "transform": 0,
+          "embed": 178,
+          "search": 94,
           "rerank": 0,
           "context": 0,
-          "total": 697
+          "total": 273
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4727,15 +5063,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 455,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4771,17 +5107,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its notice window?",
         "timing_ms": {
-          "transform": 455,
-          "embed": 197,
-          "search": 23,
+          "transform": 0,
+          "embed": 176,
+          "search": 65,
           "rerank": 0,
           "context": 0,
-          "total": 676
+          "total": 242
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4820,15 +5163,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 554,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4864,17 +5207,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Is it current?",
         "timing_ms": {
-          "transform": 554,
-          "embed": 197,
-          "search": 9,
+          "transform": 0,
+          "embed": 153,
+          "search": 174,
           "rerank": 0,
           "context": 0,
-          "total": 760
+          "total": 328
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4913,15 +5263,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 672,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -4957,17 +5307,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Who is its escalation contact?",
         "timing_ms": {
-          "transform": 672,
-          "embed": 246,
-          "search": 12,
+          "transform": 0,
+          "embed": 129,
+          "search": 74,
           "rerank": 0,
           "context": 0,
-          "total": 931
+          "total": 204
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -4976,14 +5333,13 @@
       "repeat": 1,
       "scenario_id": "added-services-response-target",
       "user": "What is its response target?",
-      "searched_query": "What is the response target for Service North?",
+      "searched_query": "What is its response target?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its response target?",
         "transformed_queries": [
-          "What is the response target for Service North?"
+          "What is its response target?"
         ],
-        "history_resolved_query": "What is the response target for Service North?",
         "history_considered": [
           {
             "role": "user",
@@ -4994,7 +5350,7 @@
             "content_preview": "Nia Holt for North. Omar Pell for South."
           }
         ],
-        "history_resolution_applied": true,
+        "history_resolution_applied": false,
         "history_window": {
           "retrieval": 2,
           "generation": 2
@@ -5006,15 +5362,16 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 550,
+        "history_resolution_fallback_reason": "ambiguous",
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5048,19 +5405,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the response target for Service North?",
+        "effective_retrieval_query": "What is its response target?",
         "timing_ms": {
-          "transform": 550,
-          "embed": 381,
-          "search": 16,
+          "transform": 0,
+          "embed": 165,
+          "search": 52,
           "rerank": 0,
           "context": 0,
-          "total": 948
+          "total": 218
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5069,14 +5433,14 @@
       "repeat": 1,
       "scenario_id": "control-clear-that",
       "user": "What is the hourly fee for that?",
-      "searched_query": "What is the hourly fee for Mira Calder?",
+      "searched_query": "What is the hourly fee for Product Alpha?",
       "answer": "The hourly professional services fee for Product Alpha is 180 dollars per hour.",
       "debug": {
         "original_query": "What is the hourly fee for that?",
         "transformed_queries": [
-          "What is the hourly fee for Mira Calder?"
+          "What is the hourly fee for Product Alpha?"
         ],
-        "history_resolved_query": "What is the hourly fee for Mira Calder?",
+        "history_resolved_query": "What is the hourly fee for Product Alpha?",
         "history_considered": [
           {
             "role": "user",
@@ -5099,15 +5463,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 545,
+        "history_resolution_latency_ms": 523,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5141,19 +5505,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the hourly fee for Mira Calder?",
+        "effective_retrieval_query": "What is the hourly fee for Product Alpha?",
         "timing_ms": {
-          "transform": 545,
-          "embed": 294,
-          "search": 40,
+          "transform": 523,
+          "embed": 146,
+          "search": 60,
           "rerank": 0,
           "context": 0,
-          "total": 879
+          "total": 730
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5163,7 +5534,7 @@
       "scenario_id": "control-standalone-beta-price",
       "user": "What is the list price of Product Beta?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "Not enough information.",
+      "answer": "19 dollars per user per month",
       "debug": {
         "original_query": "What is the list price of Product Beta?",
         "transformed_queries": [
@@ -5195,11 +5566,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5236,16 +5607,23 @@
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
           "transform": 0,
-          "embed": 249,
-          "search": 6,
+          "embed": 156,
+          "search": 93,
           "rerank": 0,
           "context": 0,
-          "total": 255
+          "total": 249
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5255,7 +5633,7 @@
       "scenario_id": "control-standalone-keel-limit",
       "user": "What is the annual day limit in the Keel Leave Policy?",
       "searched_query": "What is the annual day limit in the Keel Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "The annual day limit of the Keel Leave Policy is 12 days.",
       "debug": {
         "original_query": "What is the annual day limit in the Keel Leave Policy?",
         "transformed_queries": [
@@ -5287,11 +5665,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5328,16 +5706,23 @@
         "effective_retrieval_query": "What is the annual day limit in the Keel Leave Policy?",
         "timing_ms": {
           "transform": 0,
-          "embed": 246,
-          "search": 9,
+          "embed": 143,
+          "search": 55,
           "rerank": 0,
           "context": 0,
-          "total": 256
+          "total": 198
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5347,7 +5732,7 @@
       "scenario_id": "control-standalone-south-contact",
       "user": "Who is the escalation contact for Service South?",
       "searched_query": "Who is the escalation contact for Service South?",
-      "answer": "Not enough information.",
+      "answer": "Omar Pell",
       "debug": {
         "original_query": "Who is the escalation contact for Service South?",
         "transformed_queries": [
@@ -5379,11 +5764,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5420,16 +5805,23 @@
         "effective_retrieval_query": "Who is the escalation contact for Service South?",
         "timing_ms": {
           "transform": 0,
-          "embed": 227,
-          "search": 9,
+          "embed": 135,
+          "search": 58,
           "rerank": 0,
           "context": 0,
-          "total": 237
+          "total": 194
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5439,7 +5831,7 @@
       "scenario_id": "audit-owners-its-hourly-fee",
       "user": "What is its hourly fee?",
       "searched_query": "What is its hourly fee?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its hourly fee?",
         "transformed_queries": [
@@ -5476,15 +5868,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 606,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5520,17 +5912,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its hourly fee?",
         "timing_ms": {
-          "transform": 606,
-          "embed": 328,
-          "search": 55,
+          "transform": 0,
+          "embed": 164,
+          "search": 51,
           "rerank": 0,
           "context": 0,
-          "total": 990
+          "total": 216
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5539,14 +5938,13 @@
       "repeat": 2,
       "scenario_id": "audit-launched-earlier-hourly-fee",
       "user": "I mean the one that launched earlier. What is its hourly fee?",
-      "searched_query": "What is the hourly fee of Product Alpha?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "searched_query": "I mean the one that launched earlier. What is its hourly fee?",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "I mean the one that launched earlier. What is its hourly fee?",
         "transformed_queries": [
-          "What is the hourly fee of Product Alpha?"
+          "I mean the one that launched earlier. What is its hourly fee?"
         ],
-        "history_resolved_query": "What is the hourly fee of Product Alpha?",
         "history_considered": [
           {
             "role": "user",
@@ -5573,7 +5971,7 @@
             "content_preview": "The hourly professional services fee of Product Beta is 95 dollars per hour."
           }
         ],
-        "history_resolution_applied": true,
+        "history_resolution_applied": false,
         "history_window": {
           "retrieval": 6,
           "generation": 6
@@ -5585,15 +5983,16 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 562,
+        "history_resolution_fallback_reason": "ambiguous",
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5627,19 +6026,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the hourly fee of Product Alpha?",
+        "effective_retrieval_query": "I mean the one that launched earlier. What is its hourly fee?",
         "timing_ms": {
-          "transform": 562,
-          "embed": 245,
-          "search": 8,
+          "transform": 0,
+          "embed": 157,
+          "search": 56,
           "rerank": 0,
           "context": 0,
-          "total": 817
+          "total": 214
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5686,15 +6092,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 489,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5730,17 +6136,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "How much?",
         "timing_ms": {
-          "transform": 489,
-          "embed": 198,
-          "search": 14,
+          "transform": 0,
+          "embed": 139,
+          "search": 58,
           "rerank": 0,
           "context": 0,
-          "total": 702
+          "total": 198
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5787,15 +6200,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 597,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5831,17 +6244,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Can you tell me",
         "timing_ms": {
-          "transform": 597,
-          "embed": 174,
-          "search": 16,
+          "transform": 0,
+          "embed": 169,
+          "search": 56,
           "rerank": 0,
           "context": 0,
-          "total": 789
+          "total": 225
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5851,7 +6271,7 @@
       "scenario_id": "added-owners-list-price",
       "user": "What is its list price?",
       "searched_query": "What is its list price?",
-      "answer": "The list price of Product Alpha is 42 dollars per user per month.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its list price?",
         "transformed_queries": [
@@ -5888,15 +6308,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 472,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -5932,17 +6352,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its list price?",
         "timing_ms": {
-          "transform": 472,
-          "embed": 183,
-          "search": 9,
+          "transform": 0,
+          "embed": 179,
+          "search": 58,
           "rerank": 0,
           "context": 0,
-          "total": 665
+          "total": 238
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -5952,7 +6379,7 @@
       "scenario_id": "added-owners-seat-quota",
       "user": "What about its seat quota?",
       "searched_query": "What about its seat quota?",
-      "answer": "The seat quota of Product Alpha is 500 seats.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What about its seat quota?",
         "transformed_queries": [
@@ -5989,15 +6416,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 564,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6033,17 +6460,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What about its seat quota?",
         "timing_ms": {
-          "transform": 564,
-          "embed": 206,
-          "search": 14,
+          "transform": 0,
+          "embed": 156,
+          "search": 63,
           "rerank": 0,
           "context": 0,
-          "total": 785
+          "total": 220
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6082,15 +6516,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 481,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6126,17 +6560,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its notice window?",
         "timing_ms": {
-          "transform": 481,
-          "embed": 175,
-          "search": 7,
+          "transform": 0,
+          "embed": 173,
+          "search": 73,
           "rerank": 0,
           "context": 0,
-          "total": 663
+          "total": 247
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6175,15 +6616,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 463,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6219,17 +6660,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Is it current?",
         "timing_ms": {
-          "transform": 463,
-          "embed": 185,
-          "search": 18,
+          "transform": 0,
+          "embed": 156,
+          "search": 55,
           "rerank": 0,
           "context": 0,
-          "total": 666
+          "total": 212
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6268,15 +6716,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 510,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6312,17 +6760,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Who is its escalation contact?",
         "timing_ms": {
-          "transform": 510,
-          "embed": 230,
-          "search": 51,
+          "transform": 0,
+          "embed": 162,
+          "search": 49,
           "rerank": 0,
           "context": 0,
-          "total": 793
+          "total": 212
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6361,15 +6816,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 512,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6405,17 +6860,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its response target?",
         "timing_ms": {
-          "transform": 512,
-          "embed": 157,
-          "search": 6,
+          "transform": 0,
+          "embed": 139,
+          "search": 48,
           "rerank": 0,
           "context": 0,
-          "total": 675
+          "total": 188
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6454,15 +6916,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 503,
+        "history_resolution_latency_ms": 552,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6498,17 +6960,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee for Mira Calder?",
         "timing_ms": {
-          "transform": 503,
-          "embed": 174,
-          "search": 19,
+          "transform": 552,
+          "embed": 177,
+          "search": 49,
           "rerank": 0,
           "context": 0,
-          "total": 697
+          "total": 779
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6518,7 +6987,7 @@
       "scenario_id": "control-standalone-beta-price",
       "user": "What is the list price of Product Beta?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "Not enough information.",
+      "answer": "The list price of Product Beta is 19 dollars per user per month.",
       "debug": {
         "original_query": "What is the list price of Product Beta?",
         "transformed_queries": [
@@ -6550,11 +7019,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6591,16 +7060,23 @@
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
           "transform": 0,
-          "embed": 177,
-          "search": 12,
+          "embed": 153,
+          "search": 79,
           "rerank": 0,
           "context": 0,
-          "total": 190
+          "total": 233
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6610,7 +7086,7 @@
       "scenario_id": "control-standalone-keel-limit",
       "user": "What is the annual day limit in the Keel Leave Policy?",
       "searched_query": "What is the annual day limit in the Keel Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "The annual day limit of the Keel Leave Policy is 12 days.",
       "debug": {
         "original_query": "What is the annual day limit in the Keel Leave Policy?",
         "transformed_queries": [
@@ -6642,11 +7118,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6683,16 +7159,23 @@
         "effective_retrieval_query": "What is the annual day limit in the Keel Leave Policy?",
         "timing_ms": {
           "transform": 0,
-          "embed": 174,
-          "search": 6,
+          "embed": 283,
+          "search": 65,
           "rerank": 0,
           "context": 0,
-          "total": 181
+          "total": 349
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6702,7 +7185,7 @@
       "scenario_id": "control-standalone-south-contact",
       "user": "Who is the escalation contact for Service South?",
       "searched_query": "Who is the escalation contact for Service South?",
-      "answer": "Not enough information.",
+      "answer": "Omar Pell",
       "debug": {
         "original_query": "Who is the escalation contact for Service South?",
         "transformed_queries": [
@@ -6734,11 +7217,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6775,16 +7258,23 @@
         "effective_retrieval_query": "Who is the escalation contact for Service South?",
         "timing_ms": {
           "transform": 0,
-          "embed": 183,
-          "search": 8,
+          "embed": 173,
+          "search": 55,
           "rerank": 0,
           "context": 0,
-          "total": 191
+          "total": 229
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6794,7 +7284,7 @@
       "scenario_id": "audit-owners-its-hourly-fee",
       "user": "What is its hourly fee?",
       "searched_query": "What is its hourly fee?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its hourly fee?",
         "transformed_queries": [
@@ -6831,15 +7321,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 438,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6875,17 +7365,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its hourly fee?",
         "timing_ms": {
-          "transform": 438,
-          "embed": 233,
-          "search": 18,
+          "transform": 0,
+          "embed": 170,
+          "search": 47,
           "rerank": 0,
           "context": 0,
-          "total": 690
+          "total": 218
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -6894,14 +7391,13 @@
       "repeat": 3,
       "scenario_id": "audit-launched-earlier-hourly-fee",
       "user": "I mean the one that launched earlier. What is its hourly fee?",
-      "searched_query": "What is the hourly fee of Product Alpha?",
-      "answer": "The hourly professional services fee of Product Alpha is 180 dollars per hour.",
+      "searched_query": "I mean the one that launched earlier. What is its hourly fee?",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "I mean the one that launched earlier. What is its hourly fee?",
         "transformed_queries": [
-          "What is the hourly fee of Product Alpha?"
+          "I mean the one that launched earlier. What is its hourly fee?"
         ],
-        "history_resolved_query": "What is the hourly fee of Product Alpha?",
         "history_considered": [
           {
             "role": "user",
@@ -6928,7 +7424,7 @@
             "content_preview": "The hourly professional services fee of Product Beta is 95 dollars per hour."
           }
         ],
-        "history_resolution_applied": true,
+        "history_resolution_applied": false,
         "history_window": {
           "retrieval": 6,
           "generation": 6
@@ -6940,15 +7436,16 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 715,
+        "history_resolution_fallback_reason": "ambiguous",
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -6982,19 +7479,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the hourly fee of Product Alpha?",
+        "effective_retrieval_query": "I mean the one that launched earlier. What is its hourly fee?",
         "timing_ms": {
-          "transform": 715,
+          "transform": 0,
           "embed": 170,
-          "search": 9,
+          "search": 52,
           "rerank": 0,
           "context": 0,
-          "total": 895
+          "total": 223
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7041,15 +7545,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 470,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7085,17 +7589,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "How much?",
         "timing_ms": {
-          "transform": 470,
-          "embed": 133,
-          "search": 7,
+          "transform": 0,
+          "embed": 171,
+          "search": 57,
           "rerank": 0,
           "context": 0,
-          "total": 611
+          "total": 228
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7142,15 +7653,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 476,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7186,17 +7697,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Can you tell me",
         "timing_ms": {
-          "transform": 476,
-          "embed": 171,
-          "search": 26,
+          "transform": 0,
+          "embed": 240,
+          "search": 51,
           "rerank": 0,
           "context": 0,
-          "total": 674
+          "total": 292
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7206,7 +7724,7 @@
       "scenario_id": "added-owners-list-price",
       "user": "What is its list price?",
       "searched_query": "What is its list price?",
-      "answer": "The list price of Product Alpha is 42 dollars per user per month.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its list price?",
         "transformed_queries": [
@@ -7243,15 +7761,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 505,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7287,17 +7805,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its list price?",
         "timing_ms": {
-          "transform": 505,
-          "embed": 190,
-          "search": 11,
+          "transform": 0,
+          "embed": 154,
+          "search": 70,
           "rerank": 0,
           "context": 0,
-          "total": 707
+          "total": 225
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7307,7 +7832,7 @@
       "scenario_id": "added-owners-seat-quota",
       "user": "What about its seat quota?",
       "searched_query": "What about its seat quota?",
-      "answer": "The seat quota of Product Alpha is 500 seats.",
+      "answer": "Not enough information.",
       "debug": {
         "original_query": "What about its seat quota?",
         "transformed_queries": [
@@ -7344,15 +7869,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 543,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7388,17 +7913,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What about its seat quota?",
         "timing_ms": {
-          "transform": 544,
-          "embed": 154,
-          "search": 16,
+          "transform": 0,
+          "embed": 177,
+          "search": 88,
           "rerank": 0,
           "context": 0,
-          "total": 715
+          "total": 265
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7437,15 +7969,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 479,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7481,17 +8013,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is its notice window?",
         "timing_ms": {
-          "transform": 480,
-          "embed": 166,
-          "search": 15,
+          "transform": 0,
+          "embed": 162,
+          "search": 48,
           "rerank": 0,
           "context": 0,
-          "total": 662
+          "total": 211
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7530,15 +8069,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 472,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7574,17 +8113,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Is it current?",
         "timing_ms": {
-          "transform": 472,
+          "transform": 0,
           "embed": 162,
-          "search": 8,
+          "search": 53,
           "rerank": 0,
           "context": 0,
-          "total": 643
+          "total": 216
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7623,15 +8169,15 @@
           "max_context_chars": 32000
         },
         "history_resolution_fallback_reason": "ambiguous",
-        "history_resolution_latency_ms": 689,
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7667,17 +8213,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "Who is its escalation contact?",
         "timing_ms": {
-          "transform": 689,
-          "embed": 182,
-          "search": 9,
+          "transform": 0,
+          "embed": 166,
+          "search": 53,
           "rerank": 0,
           "context": 0,
-          "total": 881
+          "total": 219
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7686,14 +8239,13 @@
       "repeat": 3,
       "scenario_id": "added-services-response-target",
       "user": "What is its response target?",
-      "searched_query": "What is the response target for Service North?",
+      "searched_query": "What is its response target?",
       "answer": "Not enough information.",
       "debug": {
         "original_query": "What is its response target?",
         "transformed_queries": [
-          "What is the response target for Service North?"
+          "What is its response target?"
         ],
-        "history_resolved_query": "What is the response target for Service North?",
         "history_considered": [
           {
             "role": "user",
@@ -7704,7 +8256,7 @@
             "content_preview": "Nia Holt for North. Omar Pell for South."
           }
         ],
-        "history_resolution_applied": true,
+        "history_resolution_applied": false,
         "history_window": {
           "retrieval": 2,
           "generation": 2
@@ -7716,15 +8268,16 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 600,
+        "history_resolution_fallback_reason": "ambiguous",
+        "history_resolution_latency_ms": 0,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7758,19 +8311,26 @@
           }
         },
         "resolved_preset": null,
-        "effective_retrieval_query": "What is the response target for Service North?",
+        "effective_retrieval_query": "What is its response target?",
         "timing_ms": {
-          "transform": 600,
-          "embed": 170,
-          "search": 21,
+          "transform": 0,
+          "embed": 150,
+          "search": 55,
           "rerank": 0,
           "context": 0,
-          "total": 792
+          "total": 205
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7809,15 +8369,15 @@
           "preview_truncated": false,
           "max_context_chars": 32000
         },
-        "history_resolution_latency_ms": 520,
+        "history_resolution_latency_ms": 532,
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7853,17 +8413,24 @@
         "resolved_preset": null,
         "effective_retrieval_query": "What is the hourly fee for Mira Calder?",
         "timing_ms": {
-          "transform": 520,
-          "embed": 148,
-          "search": 7,
+          "transform": 532,
+          "embed": 184,
+          "search": 50,
           "rerank": 0,
           "context": 0,
-          "total": 676
+          "total": 768
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7873,7 +8440,7 @@
       "scenario_id": "control-standalone-beta-price",
       "user": "What is the list price of Product Beta?",
       "searched_query": "What is the list price of Product Beta?",
-      "answer": "Not enough information.",
+      "answer": "The list price of Product Beta is 19 dollars per user per month.",
       "debug": {
         "original_query": "What is the list price of Product Beta?",
         "transformed_queries": [
@@ -7905,11 +8472,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -7946,16 +8513,23 @@
         "effective_retrieval_query": "What is the list price of Product Beta?",
         "timing_ms": {
           "transform": 0,
-          "embed": 188,
-          "search": 6,
+          "embed": 357,
+          "search": 100,
           "rerank": 0,
           "context": 0,
-          "total": 195
+          "total": 458
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -7965,7 +8539,7 @@
       "scenario_id": "control-standalone-keel-limit",
       "user": "What is the annual day limit in the Keel Leave Policy?",
       "searched_query": "What is the annual day limit in the Keel Leave Policy?",
-      "answer": "Not enough information.",
+      "answer": "The annual day limit of the Keel Leave Policy is 12 days.",
       "debug": {
         "original_query": "What is the annual day limit in the Keel Leave Policy?",
         "transformed_queries": [
@@ -7997,11 +8571,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -8038,16 +8612,23 @@
         "effective_retrieval_query": "What is the annual day limit in the Keel Leave Policy?",
         "timing_ms": {
           "transform": 0,
-          "embed": 136,
-          "search": 10,
+          "embed": 168,
+          "search": 54,
           "rerank": 0,
           "context": 0,
-          "total": 147
+          "total": 223
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     },
@@ -8057,7 +8638,7 @@
       "scenario_id": "control-standalone-south-contact",
       "user": "Who is the escalation contact for Service South?",
       "searched_query": "Who is the escalation contact for Service South?",
-      "answer": "Not enough information.",
+      "answer": "Omar Pell",
       "debug": {
         "original_query": "Who is the escalation contact for Service South?",
         "transformed_queries": [
@@ -8089,11 +8670,11 @@
         "effective_config": {
           "match_count": {
             "value": 5,
-            "source": "env"
+            "source": "request"
           },
           "scope": {
-            "value": "session",
-            "source": "env"
+            "value": "tenant",
+            "source": "request"
           },
           "hybrid_enabled": {
             "value": false,
@@ -8130,16 +8711,23 @@
         "effective_retrieval_query": "Who is the escalation contact for Service South?",
         "timing_ms": {
           "transform": 0,
-          "embed": 252,
-          "search": 7,
+          "embed": 136,
+          "search": 52,
           "rerank": 0,
           "context": 0,
-          "total": 260
+          "total": 189
         },
         "eligible_document_ids": [
-          "6bf16d30-30c2-44fd-add7-2ff34faf6adc"
+          "140d4985-785b-418a-8ea7-5ef88beac070",
+          "1ee0fd47-206c-435d-92a2-b7404d445ff6",
+          "4a6496ba-6d67-4bc7-b463-c1f96d6b1107",
+          "6978c1f2-9630-46a8-93db-ea035e037ad3",
+          "6bf16d30-30c2-44fd-add7-2ff34faf6adc",
+          "a8d2a0e0-0f24-494c-aab5-dfbe9cb2e2e6",
+          "bb0c01aa-5fe3-49f3-bd89-ca9e9b3b58b6",
+          "c643c515-29f5-49a7-b647-5d9533be34dc"
         ],
-        "eligible_document_count": 1,
+        "eligible_document_count": 8,
         "truncated": false
       }
     }

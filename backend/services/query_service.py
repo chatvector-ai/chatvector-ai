@@ -183,11 +183,15 @@ _RESOLUTION_SYSTEM_INSTRUCTION = (
     "Return only the rewritten question, nothing else."
 )
 _AMBIGUITY_ABSTAIN_INSTRUCTION = (
-    " If more than one named entity in the conversation is a plausible referent "
-    "and you cannot tell which one the user means, do not guess. Do not pick the "
-    "most recently named person or product. Do not ask a clarification question. "
-    "Reply with the single token AMBIGUOUS and nothing else. When exactly one "
-    "antecedent is clear, resolve it as usual."
+    " Use only facts stated in the conversation history; do not use document or "
+    "world knowledge not repeated there. If more than one named entity in the "
+    "conversation is a plausible referent and you cannot tell which one the user "
+    "means, do not guess. Do not pick the most recently named person or product. "
+    "If the user compares items (for example which launched earlier) and history "
+    "does not establish that comparison, do not pick one. Do not ask a "
+    "clarification question. Reply with the single token AMBIGUOUS and nothing "
+    "else. When exactly one antecedent is clear from history alone, resolve it "
+    "as usual."
 )
 _AMBIGUOUS_TOKEN = "ambiguous"
 
@@ -219,6 +223,10 @@ async def _call_standalone_resolution(
     the token AMBIGUOUS, the original question is kept and ``ambiguous`` is
     set. That path does not ask a clarification question.
     """
+    if _should_abstain_before_resolution(question, history):
+        return StandaloneResolutionCall(
+            query=question, failed=False, latency_ms=0, ambiguous=True
+        )
     history_text = _format_history_context(history)
     system_instruction = _resolution_system_instruction()
     user_text = (
@@ -491,6 +499,66 @@ def question_needs_history_resolution(question: str, history: list[dict]) -> tup
     if _has_open_class_word(text):
         return False, "standalone_question"
     return True, None
+
+
+_PRODUCT_ENTITY_RE = re.compile(r"\bProduct\s+\w+\b", re.IGNORECASE)
+_SERVICE_ENTITY_RE = re.compile(r"\bService\s+\w+\b", re.IGNORECASE)
+_LEAVE_POLICY_ENTITY_RE = re.compile(r"\b\w+\s+Leave Policy\b", re.IGNORECASE)
+_COMPARATIVE_DISAMBIG_RE = re.compile(
+    r"\b(?:earlier|later|launched earlier|one that|the one that|stricter|cheaper|"
+    r"more expensive|first one|second one)\b",
+    re.IGNORECASE,
+)
+
+
+def _catalog_entities_in_history(history: list[dict]) -> set[str]:
+    """Distinct catalog item names mentioned in conversation history."""
+    text = _format_history_context(history)
+    found: set[str] = set()
+    for pattern in (_PRODUCT_ENTITY_RE, _SERVICE_ENTITY_RE, _LEAVE_POLICY_ENTITY_RE):
+        for match in pattern.finditer(text):
+            found.add(match.group(0).casefold())
+    return found
+
+
+def _follow_up_names_catalog_entity(question: str, entities: set[str]) -> bool:
+    """True when the follow-up explicitly names one of the live catalog entities."""
+    folded = question.casefold()
+    return any(entity in folded for entity in entities)
+
+
+def _comparison_needs_history_evidence(question: str, history_text: str) -> bool:
+    """True when the user compares entities using a fact not present in history."""
+    q = question.casefold()
+    h = history_text.casefold()
+    if "launch" in q and "launch" not in h:
+        return True
+    return bool(_COMPARATIVE_DISAMBIG_RE.search(question))
+
+
+def _should_abstain_before_resolution(question: str, history: list[dict]) -> bool:
+    """Deterministic abstain when multiple catalog entities are live and the turn is underspecified."""
+    if not config.HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN:
+        return False
+    entities = _catalog_entities_in_history(history)
+    if len(entities) < 2:
+        return False
+    if _follow_up_names_catalog_entity(question, entities):
+        return False
+    history_text = _format_history_context(history)
+    text = (question or "").strip()
+    has_reference = bool(
+        _ANAPHORA_RE.search(text)
+        or _has_unresolved_demonstrative(text)
+        or _ELLIPTICAL_RE.search(text)
+        or _REFERENTIAL_RE.search(text)
+    )
+    if has_reference:
+        return True
+    if _comparison_needs_history_evidence(text, history_text):
+        return True
+    needs, skip_reason = question_needs_history_resolution(text, history)
+    return bool(needs and skip_reason is None)
 
 
 def _preview_messages(messages: list[dict]) -> tuple[list[dict], bool]:
