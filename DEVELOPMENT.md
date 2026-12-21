@@ -1626,7 +1626,7 @@ question was transformed before embedding and search:
 - `history_considered` — retrieval-window messages actually considered, each `{role, content_preview}`
 - `history_resolution_applied` — true only when the resolution LLM ran and returned text
 - `history_resolution_skipped_reason` — why the gate skipped the LLM (`empty_history`, `standalone_question`, `topic_switch`, `disabled`, `compare_skip`)
-- `history_resolution_fallback_reason` — `llm_failure` when resolution was attempted and the original question was kept. When `HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN` is on (default off), `ambiguous` means the resolver declined to pick among multiple referents and kept the original question. That flag is Experiment A only and does not change production defaults.
+- `history_resolution_fallback_reason` — `llm_failure` when resolution was attempted and the original question was kept. When `HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN` is on (default off), `ambiguous` means the resolver declined to pick among multiple referents and kept the original question. That flag is Experiment A only, is not adopted (decision: more evidence), and does not change production defaults.
 - `history_resolution_latency_ms` — time spent in the resolution LLM call, when it ran
 - `history_window` — `{retrieval, generation}` message counts actually used
 - `history_truncation` — messages dropped by the windows, generation character trimming, preview trimming, and the resolved `max_context_chars`

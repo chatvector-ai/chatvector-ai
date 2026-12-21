@@ -537,7 +537,12 @@ def _comparison_needs_history_evidence(question: str, history_text: str) -> bool
 
 
 def _should_abstain_before_resolution(question: str, history: list[dict]) -> bool:
-    """Deterministic abstain when multiple catalog entities are live and the turn is underspecified."""
+    """Deterministic abstain when multiple catalog entities are live and the turn is underspecified.
+
+    Experiment A only, not adopted. The entity patterns match the Phase 6 eval
+    corpus naming, and with the flag on this also abstains on ordinal,
+    ``other <noun>`` and correction follow-ups.
+    """
     if not config.HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN:
         return False
     entities = _catalog_entities_in_history(history)

@@ -7,6 +7,8 @@
 
 > **Notice:** This document is an experiment decision artifact. Per the pre-registered requirements of #727, this issue does not authorize a production behavior change. Implementation of the recommended storage contract requires a separate future issue. No migration is committed from this experiment.
 
+> **Phase 6 closure status (2026-12-21):** The experiment is **complete**. Phase 6 required no production implementation from it, and the product correctly persists no trace. Implementing option 2 is carry-forward work for a later phase; no follow-up issue has been filed yet. Method note: the 63 conversational turns were reconstructed from the audit inventory because no trace pack was on disk on 2026-12-13. Sizes depend on field lengths, so the decision is not sensitive to that reconstruction.
+
 ---
 
 ## 1. Executive Summary

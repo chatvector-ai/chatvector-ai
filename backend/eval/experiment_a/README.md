@@ -25,3 +25,11 @@ docker compose exec api python -m services.ambiguity_experiment --live \
 
 Decision artifact: `experiment-a-ambiguity.md` at the repo root. Scoring is not
 wired into CI.
+
+Final decision: **MORE EVIDENCE**. The flag is not adopted and stays default off.
+`data/live_comparison.json` is the #786 export. Its `"decision": "ADOPT"` comes
+from control and treatment rules revised after the #784 result, so it is not a
+valid adoption signal. The pre-registered regression set is the correctly
+resolved turns in `phase6_conv_robust/data/raw_traces.json`
+(`regression_ids_from_baseline_traces()`), not the four controls in
+`scenarios.py`.

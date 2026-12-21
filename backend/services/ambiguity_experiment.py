@@ -2,6 +2,12 @@
 
 Runs 3 repeats with ``HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN`` off (baseline) and on
 (experiment) at the same commit, using seeded session history and live chat.
+
+Experiment infrastructure only; the feature is not adopted (decision: MORE
+EVIDENCE, see ``experiment-a-ambiguity.md``). ``compare_arms`` and ``decide``
+score only the four controls, not the pre-registered regression set
+(``regression_ids_from_baseline_traces``), so an ADOPT from this runner is not
+an adoption signal.
 """
 
 from __future__ import annotations

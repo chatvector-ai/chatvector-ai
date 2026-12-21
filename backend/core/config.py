@@ -215,7 +215,9 @@ class Settings:
     ).lower() in ("1", "true", "yes")
     # Experiment A (issue 724): resolver may abstain when more than one
     # referent is plausible. Default false — production retrieval is unchanged.
-    # Adoption is a separate issue; do not turn this on as a main default.
+    # Not adopted (decision: MORE EVIDENCE). Must stay false: when on, the
+    # pre-check abstains on Phase 6 referential cues (ordinals, "the other
+    # policy", corrections) whenever two catalog entities are in history.
     HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN: bool = os.getenv(
         "HISTORY_RESOLUTION_AMBIGUITY_ABSTAIN", "false"
     ).lower() in ("1", "true", "yes")
