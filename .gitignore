@@ -64,3 +64,6 @@ logs/
 *.temp
 .chatvector-dev-frontend.pid
 venv/
+
+# Generated eval-conversations exports
+backend/eval/brinewick/data/

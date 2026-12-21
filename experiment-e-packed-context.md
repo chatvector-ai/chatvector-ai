@@ -7,6 +7,8 @@
 
 > **Notice:** This document is an experiment decision artifact. Per the pre-registered requirements of #728, this issue does not authorize a production behavior change. Implementation of the recommended contract requires a separate future issue.
 
+> **Phase 6 closure status (2026-12-21):** The experiment is **complete**. Phase 6 required no production implementation from it, and `sources` correctly carries no `packed`/`drop_reason` flags. Adding option 2 is carry-forward work for a later phase; no follow-up issue has been filed yet. Method note: the spec named the 60 realistic-RAG questions, but sizes were measured on 31 Brinewick queries plus 33 conversational turns, and no measurement script or data was kept. The decision does not depend on that corpus choice. Option 3 is ruled out because drops can be forced at a small context cap, and option 1 because `build_context_from_chunks` includes chunks whole, so packed text equals stored text.
+
 ---
 
 ## 1. Executive Summary

@@ -409,13 +409,13 @@ Structured audits against the running engine and reference UI (fresh-clone onboa
 - Checked-in conversational robustness runner: [backend/eval/phase6_conv_robust/](backend/eval/phase6_conv_robust/)
 - Phase 6 experiment memos at repo root: [experiment-a-ambiguity.md](experiment-a-ambiguity.md), [experiment-b-history-window.md](experiment-b-history-window.md), [experiment-c-comparative.md](experiment-c-comparative.md), [experiment-d-persisted-trace.md](experiment-d-persisted-trace.md), [experiment-e-packed-context.md](experiment-e-packed-context.md)
 
-| Experiment                            | Decision                             | Production impact               |
-| ------------------------------------- | ------------------------------------ | ------------------------------- |
-| A — ambiguity abstain                 | ADOPT (flag stays default off)       | Enable via separate issue       |
-| B — larger default history window     | REJECT                               | Keep 6-message retrieval window |
-| C — comparative `stricter` follow-ups | Documented limitation                | No retrieval retune in Phase 6  |
-| D — persisted retrieval debug         | ADOPT option 2                       | Separate storage issue          |
-| E — packed-context observability      | ADOPT option 2 (`packed` on sources) | Separate API issue              |
+| Experiment                            | Decision                                  | Production impact                                      |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------------------------ |
+| A — ambiguity abstain                 | MORE EVIDENCE (earlier ADOPT withdrawn)   | None; flag stays off and is not authorized for enable  |
+| B — larger default history window     | REJECT                                    | Keep 6-message retrieval window                        |
+| C — comparative `stricter` follow-ups | Documented limitation                     | No retrieval retune in Phase 6                         |
+| D — persisted retrieval debug         | ADOPT option 2 (experiment complete)      | None in Phase 6; storage change is carry-forward work  |
+| E — packed-context observability      | ADOPT option 2 (experiment complete)      | None in Phase 6; `packed` flags are carry-forward work |
 
 **Known limitation (Experiment C):** Comparative questions that name two entities but not the numeric attribute (for example “which policy is stricter?” without “annual day limit”) may miss the underlying facts even when those facts are in the corpus. Fixing that class of query is follow-up work, not a default retune.
 

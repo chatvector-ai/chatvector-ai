@@ -151,17 +151,23 @@ def _section_after(text: str, heading: str) -> str:
     return rest[:next_heading]
 
 
-def test_artifact_records_adopt_and_closes_issue():
-    """#724 closes after live comparison when adoption bars are met."""
+def test_artifact_records_more_evidence_and_closes_issue():
+    """#724 closes with MORE EVIDENCE; the #786 ADOPT is recorded as withdrawn."""
     text = _artifact_text()
     issue_line = _frontmatter_line(text, "Issue")
     status_line = _frontmatter_line(text, "Status")
     assert "#724" in issue_line
     assert "closes #724" in status_line.casefold()
+    assert "**MORE EVIDENCE**" in status_line
 
     decision = _section_after(text, "### Decision")
     first_nonempty = next(line.strip() for line in decision.splitlines() if line.strip())
-    assert first_nonempty == "**ADOPT.**"
+    assert first_nonempty.startswith("**MORE EVIDENCE**")
+    assert "withdrawn" in first_nonempty
+
+    correction = _section_after(text, "## Decision correction")
+    assert "#784" in correction and "#786" in correction
+    assert "**MORE EVIDENCE.**" in correction
 
 
 def test_artifact_live_comparison_documents_measured_bars():
@@ -176,7 +182,7 @@ def test_artifact_live_comparison_documents_measured_bars():
     criteria = _section_after(text, "## 6. Verification Against Pre-Registered Adoption Criteria")
     rows = {}
     for line in criteria.splitlines():
-        match = re.match(r"\| (\d) \|", line)
+        match = re.match(r"\|\s*(\d)\s*\|", line)
         if match:
             rows[match.group(1)] = line
     assert "1" in rows and "4" in rows
