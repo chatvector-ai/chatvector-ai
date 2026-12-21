@@ -182,7 +182,7 @@ def test_artifact_live_comparison_documents_measured_bars():
     criteria = _section_after(text, "## 6. Verification Against Pre-Registered Adoption Criteria")
     rows = {}
     for line in criteria.splitlines():
-        match = re.match(r"\| (\d) \|", line)
+        match = re.match(r"\|\s*(\d)\s*\|", line)
         if match:
             rows[match.group(1)] = line
     assert "1" in rows and "4" in rows
